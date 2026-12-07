@@ -72,3 +72,40 @@ def test_upsert_issue_list_failure_treated_as_no_match(monkeypatch):
     monkeypatch.setattr(notify, "_gh", fake_gh)
     result = notify.upsert_issue("foo/bar", "lbl", "T", "B")
     assert result == 7
+
+
+def test_upsert_issue_deduplicates_identical_comment(monkeypatch):
+    """Do not post a duplicate comment when the latest body is identical."""
+    calls: list[list[str]] = []
+
+    def fake_gh(args: list[str], **kw) -> subprocess.CompletedProcess:
+        calls.append(list(args))
+        if "list" in args:
+            return _make_result(0, '[{"number": 199, "title": "same"}]')
+        if "view" in args:
+            return _make_result(
+                0,
+                '{"body": "err1", "comments": [{"body": "err2"}]}',
+            )
+        return _make_result(0)
+
+    monkeypatch.setattr(notify, "_gh", fake_gh)
+    assert notify.upsert_issue("foo/bar", "lbl", "same", "err2") == 199
+    assert not any("comment" in c for c in calls)
+
+
+def test_upsert_issue_comments_when_error_changes(monkeypatch):
+    """Post a new comment when the error body differs from the latest entry."""
+    calls: list[list[str]] = []
+
+    def fake_gh(args: list[str], **kw) -> subprocess.CompletedProcess:
+        calls.append(list(args))
+        if "list" in args:
+            return _make_result(0, '[{"number": 199, "title": "same"}]')
+        if "view" in args:
+            return _make_result(0, '{"body": "err1", "comments": []}')
+        return _make_result(0)
+
+    monkeypatch.setattr(notify, "_gh", fake_gh)
+    assert notify.upsert_issue("foo/bar", "lbl", "same", "err2") == 199
+    assert sum(1 for c in calls if "comment" in c) == 1

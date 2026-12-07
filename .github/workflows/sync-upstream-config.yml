@@ -45,16 +45,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          BRANCH="chore/sync-upstream-config-$(date -u +%Y%m%d)"
+          BRANCH="chore/sync-upstream-config"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
+          git checkout -B "$BRANCH"
           git add wrappers/ruff.toml.j2 wrappers/pyproject.toml.j2
           git add -A upstream-guidance
           git commit -m "chore(wrappers): sync lint config and agent guidance from upstream music-assistant/server"
-          git push --set-upstream origin "$BRANCH"
+          # Bot-owned rolling branch: force-push replaces any unmerged previous week's sync in place.
+          git push --force --set-upstream origin "$BRANCH"
 
-          # If a PR for this branch already exists (re-run on the same day), skip create.
+          # If a PR for this branch already exists, skip create — the push updated it in place.
           if gh pr list --head "$BRANCH" --state open --json number -q '.[0].number' | grep -q .; then
             echo "PR for $BRANCH already exists — pushed updates"
             exit 0
