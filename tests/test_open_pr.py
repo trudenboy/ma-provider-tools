@@ -1326,3 +1326,69 @@ def test_open_reverse_pr_uses_snapshot_merge_instead_of_git_apply(
         o.open_reverse_pr("test", "provider/", "owner/repo", branch, 138, repo)
 
     assert writes == []
+
+
+def test_fetch_pr_diff_falls_back_to_paginated_files_manifest(monkeypatch):
+    """When combined diff returns an error (e.g. HTTP 406 on huge PRs),
+    _fetch_pr_diff synthesizes a manifest from paginated /files."""
+    calls: list[list[str]] = []
+
+    page1 = json.dumps(
+        [
+            {
+                "filename": "music_assistant/providers/fastmcp_server/a.py",
+                "status": "modified",
+            },
+            {
+                "filename": "music_assistant/providers/fastmcp_server/new.py",
+                "status": "added",
+            },
+        ]
+    )
+    page2 = json.dumps(
+        [
+            {
+                "filename": "music_assistant/providers/fastmcp_server/old.py",
+                "status": "removed",
+            },
+            {
+                "filename": "music_assistant/providers/fastmcp_server/dst.py",
+                "previous_filename": "music_assistant/providers/fastmcp_server/src.py",
+                "status": "renamed",
+            },
+        ]
+    )
+
+    def fake_run(cmd, **kw):
+        calls.append(list(cmd))
+        if "Accept: application/vnd.github.diff" in cmd:
+            raise sp.CalledProcessError(1, cmd, stderr="HTTP 406: diff too large")
+        return sp.CompletedProcess(cmd, 0, stdout=page1 + "\n" + page2, stderr="")
+
+    monkeypatch.setattr(o, "_run", fake_run)
+    manifest = o._fetch_pr_diff(7649)
+
+    assert len(calls) == 2
+    assert "--paginate" in calls[1]
+    assert "pulls/7649/files?per_page=100" in calls[1][-1]
+
+    sections = o._split_patch_sections(manifest)
+    ops = {(s.source_path, s.target_path): o._patch_operation(s) for s in sections}
+    assert ops == {
+        (
+            "music_assistant/providers/fastmcp_server/a.py",
+            "music_assistant/providers/fastmcp_server/a.py",
+        ): "modify",
+        (
+            "music_assistant/providers/fastmcp_server/new.py",
+            "music_assistant/providers/fastmcp_server/new.py",
+        ): "add",
+        (
+            "music_assistant/providers/fastmcp_server/old.py",
+            "music_assistant/providers/fastmcp_server/old.py",
+        ): "delete",
+        (
+            "music_assistant/providers/fastmcp_server/src.py",
+            "music_assistant/providers/fastmcp_server/dst.py",
+        ): "rename",
+    }

@@ -214,23 +214,94 @@ def _run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, text=True, **kw)
 
 
-def _fetch_pr_diff(pr_number: int) -> str:
-    """Return the upstream PR's combined diff (read-only).
+def _parse_paginated_json_arrays(raw: str) -> list[dict]:
+    """Decode one or more concatenated JSON arrays from `gh api --paginate`."""
+    decoder = json.JSONDecoder()
+    items: list[dict] = []
+    idx = 0
+    length = len(raw)
+    while idx < length:
+        while idx < length and raw[idx].isspace():
+            idx += 1
+        if idx >= length:
+            break
+        chunk, end = decoder.raw_decode(raw, idx)
+        if isinstance(chunk, list):
+            items.extend(chunk)
+        else:
+            raise RuntimeError("expected JSON array from paginated /files response")
+        idx = end
+    return items
 
-    The combined REST diff is used only as a manifest of paths touched by the
-    PR. File contents come from immutable base/head commit snapshots.
+
+def _fetch_pr_manifest_from_files(pr_number: int) -> str:
+    """Synthesize a minimal diff manifest from paginated REST /files.
+
+    GitHub's combined diff endpoint rejects very large PRs (HTTP 406 when
+    exceeding the diff limit). Because the opener only needs touched paths and
+    operations from the diff (file contents come from git snapshots), the
+    paginated /files list is an exact fallback.
     """
-    return _run(
+    raw = _run(
         [
             "gh",
             "api",
-            f"repos/{UPSTREAM}/pulls/{pr_number}",
-            "-H",
-            "Accept: application/vnd.github.diff",
+            "--paginate",
+            f"repos/{UPSTREAM}/pulls/{pr_number}/files?per_page=100",
         ],
         capture_output=True,
         check=True,
     ).stdout
+    sections: list[str] = []
+    for item in _parse_paginated_json_arrays(raw):
+        filename = item["filename"]
+        status = item.get("status", "modified")
+        prev = item.get("previous_filename") or filename
+        if status == "added":
+            sections.append(
+                f"diff --git a/{filename} b/{filename}\nnew file mode 100644\n"
+            )
+        elif status == "removed":
+            sections.append(
+                f"diff --git a/{filename} b/{filename}\ndeleted file mode 100644\n"
+            )
+        elif status == "renamed":
+            sections.append(
+                f"diff --git a/{prev} b/{filename}\n"
+                f"rename from {prev}\nrename to {filename}\n"
+            )
+        elif status == "copied":
+            sections.append(
+                f"diff --git a/{prev} b/{filename}\n"
+                f"copy from {prev}\ncopy to {filename}\n"
+            )
+        else:
+            sections.append(f"diff --git a/{filename} b/{filename}\n")
+    return "".join(sections)
+
+
+def _fetch_pr_diff(pr_number: int) -> str:
+    """Return the upstream PR's combined diff (read-only).
+
+    The combined REST diff is used only as a manifest of paths touched by the
+    PR. File contents come from immutable base/head commit snapshots. Falls
+    back to paginated REST /files when GitHub rejects the combined diff (e.g.
+    HTTP 406 on very large PRs).
+    """
+    try:
+        return _run(
+            [
+                "gh",
+                "api",
+                f"repos/{UPSTREAM}/pulls/{pr_number}",
+                "-H",
+                "Accept: application/vnd.github.diff",
+            ],
+            capture_output=True,
+            check=True,
+        ).stdout
+    except subprocess.CalledProcessError:
+        return _fetch_pr_manifest_from_files(pr_number)
 
 
 def _create_draft_pr(

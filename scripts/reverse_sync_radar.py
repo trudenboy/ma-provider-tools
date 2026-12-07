@@ -144,12 +144,25 @@ def _pr_files(number: int) -> list[str]:
     raw = _gh(
         [
             "api",
+            "--paginate",
             f"repos/{UPSTREAM}/pulls/{number}/files?per_page=100",
             "--jq",
             "[.[] | .filename, (.previous_filename // empty)]",
         ]
     )
-    return json.loads(raw)
+    decoder = json.JSONDecoder()
+    files: list[str] = []
+    idx = 0
+    length = len(raw)
+    while idx < length:
+        while idx < length and raw[idx].isspace():
+            idx += 1
+        if idx >= length:
+            break
+        chunk, end = decoder.raw_decode(raw, idx)
+        files.extend(chunk)
+        idx = end
+    return files
 
 
 def _upstream_pr(number: int) -> dict:

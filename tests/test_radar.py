@@ -497,3 +497,23 @@ def test_scheduled_run_keeps_cursor_semantics(monkeypatch, tmp_path):
     assert saved["last_synced_sha"] == "new-anchor"
     assert saved["handled_prs"] == [5782]
     assert saved["pulls_cursor"] == "2026-08-01T00:00:00Z"
+
+
+def test_pr_files_decodes_paginated_arrays(monkeypatch):
+    """_pr_files must paginate and decode concatenated JSON arrays."""
+    captured: list[list[str]] = []
+
+    def fake_gh(args):
+        captured.append(list(args))
+        return (
+            json.dumps(["a.py"])
+            + "\n"
+            + json.dumps(["music_assistant/providers/fastmcp_server/b.py"])
+        )
+
+    monkeypatch.setattr(r, "_gh", fake_gh)
+    files = r._pr_files(7649)
+
+    assert "--paginate" in captured[0]
+    assert files == ["a.py", "music_assistant/providers/fastmcp_server/b.py"]
+    assert r.touches_provider(files, "fastmcp_server") is True
