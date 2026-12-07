@@ -76,7 +76,7 @@ providers:
     locale: ru
     python_version: "3.14"
     runtime_dependencies:
-      - "yandex-music[async]==3.2.1"
+      - "yandex-music[async]==3.2.3"
     service_url: https://kion.ru
     auth_method: "Токен (X-Auth-Token)"
     max_quality: "Lossless FLAC (с подпиской)"
