@@ -193,7 +193,7 @@ def test_ynison_distribution_preserves_guard_for_all_sync_entrypoints() -> None:
         backport["jobs"]["backport"],
     ):
         assert job["with"]["upstream_guard_baseline"] == (
-            "92ccd256cebc9fa2a714001856004bccb2cad995"
+            "2c8bc0b8b6cfef0e111d37a78461ddd28a55c0b3"
         )
 
     # PyYAML's YAML 1.1 parser represents the workflow's `on` key as True.

@@ -391,8 +391,9 @@ providers:
     manifest_path: provider/manifest.json
     provider_path: provider/
     provider_type: plugin_provider
-    # Reviewed against provider dev 63a65e6; see docs/ynison-upstream-baseline-2026-10-11.md.
-    upstream_guard_baseline: 92ccd256cebc9fa2a714001856004bccb2cad995
+    # Reviewed against provider dev 14a8575 (v4.4.13 + PR #283): all upstream
+    # yandex_ynison changes through #8698 (2c8bc0b8) are consolidated.
+    upstream_guard_baseline: 2c8bc0b8b6cfef0e111d37a78461ddd28a55c0b3
     locale: ru
     python_version: "3.14"
     runtime_dependencies:
