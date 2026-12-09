@@ -279,18 +279,19 @@ def test_fastmcp_renders_community_catalog_workflow() -> None:
     from scripts.distribute import render_wrappers
 
     registry = yaml.safe_load((REPO_ROOT / "providers.yml").read_text())
-    for domain in ("fastmcp_server", "msx_bridge"):
-        provider = next(p for p in registry["providers"] if p["domain"] == domain)
-        rendered = render_wrappers(provider, registry["providers"])
-        assert ".github/workflows/catalog.yml" in rendered
-        catalog = yaml.safe_load(rendered[".github/workflows/catalog.yml"])
-        assert catalog["jobs"]["catalog"]["with"] == {
-            "folder": "provider",
-            "channel": "nightly",
-        }
+    fastmcp = next(p for p in registry["providers"] if p["domain"] == "fastmcp_server")
+    rendered_mcp = render_wrappers(fastmcp, registry["providers"])
+    assert ".github/workflows/catalog.yml" in rendered_mcp
+    catalog = yaml.safe_load(rendered_mcp[".github/workflows/catalog.yml"])
+    assert catalog["jobs"]["catalog"]["with"] == {
+        "folder": "provider",
+        "channel": "nightly",
+    }
 
     msx = next(p for p in registry["providers"] if p["domain"] == "msx_bridge")
-    msx_project = tomllib.loads(render_wrappers(msx, registry["providers"])["pyproject.toml"])
+    rendered_msx = render_wrappers(msx, registry["providers"])
+    assert ".github/workflows/catalog.yml" not in rendered_msx
+    msx_project = tomllib.loads(rendered_msx["pyproject.toml"])
     assert "segno==1.6.6" in msx_project["project"]["dependencies"]
 
     yandex = next(p for p in registry["providers"] if p["domain"] == "yandex_music")

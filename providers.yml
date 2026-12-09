@@ -178,7 +178,6 @@ providers:
     python_version: "3.14"
     runtime_dependencies:
       - "segno==1.6.6"
-    community_catalog: true
     service_url: https://getmsx.net
     auth_method: "IP address (no credentials)"
     max_quality: "Source quality (passthrough)"
