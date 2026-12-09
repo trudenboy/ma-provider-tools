@@ -180,7 +180,10 @@ def render_mypy_block(mypy_cfg: dict[str, Any]) -> str:
 
 # Codespell `skip` patterns that exist only in provider repos and must be
 # preserved alongside whatever upstream contributes.
-PROVIDER_CODESPELL_SKIP_EXTRA: tuple[str, ...] = ("docs-site/package-lock.json",)
+PROVIDER_CODESPELL_SKIP_EXTRA: tuple[str, ...] = (
+    "docs-site/package-lock.json",
+    "provider/translations/*.json",
+)
 
 
 def render_codespell_skip_block(codespell_cfg: dict[str, Any]) -> str:

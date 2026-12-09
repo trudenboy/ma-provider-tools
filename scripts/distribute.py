@@ -205,6 +205,11 @@ ALL_WRAPPER_FILES = [
     ("docs/promotion.md.j2", "docs-site/src/content/docs/promotion.md"),
 ]
 
+# Opt-in wrappers distributed only to providers with `community_catalog: true`.
+COMMUNITY_CATALOG_WRAPPERS = [
+    ("catalog.yml.j2", ".github/workflows/catalog.yml"),
+]
+
 
 def run(
     cmd: list[str], cwd: str | None = None, check: bool = True
@@ -391,6 +396,10 @@ def render_wrappers(provider: dict, all_providers: list[dict]) -> dict[str, str]
 
     skip = set(provider.get("skip_wrappers", []))
     templates = [(t, d) for t, d in ALL_WRAPPER_FILES if t not in skip]
+    if provider.get("community_catalog"):
+        templates.extend(
+            (t, d) for t, d in COMMUNITY_CATALOG_WRAPPERS if t not in skip
+        )
 
     result: dict[str, str] = {}
     for template_name, dest_path in templates:
