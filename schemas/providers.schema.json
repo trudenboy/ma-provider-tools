@@ -116,6 +116,10 @@
           "type": "boolean",
           "description": "Do not copy the provider's VERSION file into the upstream music-assistant/server PR."
         },
+        "community_catalog": {
+          "type": "boolean",
+          "description": "Distribute .github/workflows/catalog.yml to run Music Assistant community catalog checks."
+        },
         "skip_wrappers": {
           "type": "array",
           "items": {

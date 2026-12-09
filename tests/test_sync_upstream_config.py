@@ -30,3 +30,11 @@ def test_bare_keys_stay_unquoted():
     rendered = suc.render_ruff_toml({"lint": {"pylint": {"max-args": 10}}})
 
     assert "max-args = 10" in rendered
+
+
+def test_codespell_skip_includes_provider_translations():
+    rendered = suc.render_codespell_skip_block({"skip": "*.js,music_assistant/foo"})
+
+    assert "provider/translations/*.json" in rendered
+    assert "docs-site/package-lock.json" in rendered
+    assert "music_assistant/foo" not in rendered

@@ -266,7 +266,7 @@ def test_music_providers_render_shared_async_dependency(tmp_path: Path) -> None:
         result = _run(domain, tmp_path / domain, "pyproject.toml.j2")
         assert result.returncode == 0, result.stderr
         project = tomllib.loads((tmp_path / domain / "pyproject.toml").read_text())
-        assert "yandex-music[async]==3.2.1" in project["project"]["dependencies"]
+        assert "yandex-music[async]==3.2.3" in project["project"]["dependencies"]
 
         provider = next(p for p in registry["providers"] if p["domain"] == domain)
         rendered = render_wrappers(provider, registry["providers"])
@@ -274,7 +274,27 @@ def test_music_providers_render_shared_async_dependency(tmp_path: Path) -> None:
         assert distributed["project"]["dependencies"] == project["project"]["dependencies"]
 
 
+def test_fastmcp_renders_community_catalog_workflow() -> None:
+    """Only providers with community_catalog: true receive catalog.yml."""
+    from scripts.distribute import render_wrappers
+
+    registry = yaml.safe_load((REPO_ROOT / "providers.yml").read_text())
+    fastmcp = next(p for p in registry["providers"] if p["domain"] == "fastmcp_server")
+    rendered_mcp = render_wrappers(fastmcp, registry["providers"])
+    assert ".github/workflows/catalog.yml" in rendered_mcp
+    catalog = yaml.safe_load(rendered_mcp[".github/workflows/catalog.yml"])
+    assert catalog["jobs"]["catalog"]["with"] == {
+        "folder": "provider",
+        "channel": "nightly",
+    }
+
+    yandex = next(p for p in registry["providers"] if p["domain"] == "yandex_music")
+    rendered_ym = render_wrappers(yandex, registry["providers"])
+    assert ".github/workflows/catalog.yml" not in rendered_ym
+
+
 def test_yandex_music_distribution_preserves_reviewed_sync_baseline() -> None:
+
     """All Music sync entrypoints use the reviewed tree and retain the guard."""
     from scripts.distribute import render_wrappers
 
