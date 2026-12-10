@@ -4125,10 +4125,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -8256,10 +8258,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": "9515f92722a45963dd8ab06c4f030e0a34dd5ca9",
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "filesystem_yandex_disk": {
     "digest_issue": null,
@@ -12865,10 +12869,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": "340ec92f3d604eb02585f005e13ff8482faf5261",
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -16996,10 +17002,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": "7ba6f3f23add3d6bbf6226dc111f6ba15db561dd",
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "ma_server": {
     "digest_issue": null,
@@ -21127,10 +21135,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -25258,10 +25268,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": "9515f92722a45963dd8ab06c4f030e0a34dd5ca9",
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "web_kiosk": {
     "digest_issue": null,
@@ -28940,10 +28952,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "yandex_alice": {
     "digest_issue": null,
@@ -33071,10 +33085,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "yandex_music": {
     "digest_issue": null,
@@ -37202,10 +37218,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": "7ba6f3f23add3d6bbf6226dc111f6ba15db561dd",
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -41333,10 +41351,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": "9515f92722a45963dd8ab06c4f030e0a34dd5ca9",
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "yandex_station": {
     "digest_issue": null,
@@ -45464,10 +45484,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": "5fe80ee2fefed0aa2a5bd1cc611e25571c2fc987",
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -49595,10 +49617,12 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": "d454fdbc3f4b3c2c4e6c1446d571a86f810ac292",
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -53726,9 +53750,11 @@
       8847,
       8835,
       8836,
-      8818
+      8818,
+      8845,
+      8774
     ],
     "last_synced_sha": "cf2c59bb443b1d059b64039bdb5351b355856fae",
-    "pulls_cursor": "2026-12-10T03:05:56Z"
+    "pulls_cursor": "2026-12-10T09:06:27Z"
   }
 }
