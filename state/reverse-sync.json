@@ -37363,10 +37363,11 @@
       8864,
       8848,
       8775,
-      8705
+      8705,
+      8879
     ],
     "last_synced_sha": "7ba6f3f23add3d6bbf6226dc111f6ba15db561dd",
-    "pulls_cursor": "2026-12-10T15:39:51Z"
+    "pulls_cursor": "2026-12-10T16:03:34Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
