@@ -395,10 +395,17 @@ def _fetch_upstream_blob(up_path: str, ref: str, blob_sha: str) -> bytes | None:
 
 
 def _line_counts(data: bytes) -> dict[str, int]:
-    """Return per-line occurrence counts of a text blob."""
+    """Return per-line occurrence counts of a text blob.
+
+    Leading whitespace is ignored: a provider-side refactor that only moves a
+    line between blocks (the v3.8.30 audiobook handler move) must not look like
+    an unported upstream edit. Content changes still differ after the strip.
+    """
     from collections import Counter
 
-    return Counter(data.decode("utf-8", errors="replace").splitlines())
+    return Counter(
+        line.lstrip() for line in data.decode("utf-8", errors="replace").splitlines()
+    )
 
 
 def _edit_reflected(tag: bytes, upstream: bytes, head: bytes) -> bool:
