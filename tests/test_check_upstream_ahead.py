@@ -442,6 +442,30 @@ def test_ported_addition_dropped(tmp_path: Path) -> None:
     assert _ported(tmp_path, ["provider/api.py"], up, blobs) == []
 
 
+def test_ported_addition_moved_to_another_indentation_dropped(
+    tmp_path: Path,
+) -> None:
+    """Upstream adds a line at one indentation; HEAD carries the same line at
+    another after a local refactor (the v3.8.30 audiobook handlers moved) — the
+    edit is reflected and the destructive sync would not lose it."""
+    _repo(tmp_path)
+    _write(
+        tmp_path,
+        "provider/provider.py",
+        "base\n        except Exception as err:\n",
+    )
+    _commit_tag(tmp_path, "v3.8.28")
+    _write(
+        tmp_path,
+        "provider/provider.py",
+        "base\n    except Exception as err:  # noqa: BLE001\n    local_work()\n",
+    )
+    up_text = "base\n        except Exception as err:  # noqa: BLE001\n"
+    up = {ROOT + "provider.py": _blob(up_text)}
+    blobs = {ROOT + "provider.py": up_text.encode()}
+    assert _ported(tmp_path, ["provider/provider.py"], up, blobs) == []
+
+
 def test_unported_addition_stays_flagged(tmp_path: Path) -> None:
     """Upstream added a line HEAD does not have → genuine unported edit."""
     _repo(tmp_path)
