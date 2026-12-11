@@ -178,3 +178,11 @@ def test_shared_workspace_uses_current_official_ma(
     assert "https://github.com/music-assistant/server.git" in clone
     venv = next(command for command in commands if command[:2] == ["uv", "venv"])
     assert venv[venv.index("--python") + 1] == "3.14"
+
+
+def test_setup_workspace_hint_names_tools_hub_and_domain() -> None:
+    """Workspace mode is initialised from the tools hub, not the provider repo."""
+    script = _render("msx_bridge")["scripts/setup.sh"]
+    assert "Run from the ma-provider-tools checkout" in script
+    assert "dev-workspace.py init --dir" in script
+    assert "--providers msx_bridge" in script
