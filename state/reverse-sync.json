@@ -4197,10 +4197,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -8400,10 +8401,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": "9515f92722a45963dd8ab06c4f030e0a34dd5ca9",
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "filesystem_yandex_disk": {
     "digest_issue": null,
@@ -13081,10 +13083,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": "340ec92f3d604eb02585f005e13ff8482faf5261",
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -17284,10 +17287,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": "396fd9da263aed630e24a9ea2ffff54ca95d8881",
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "ma_server": {
     "digest_issue": null,
@@ -21487,10 +21491,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -25690,10 +25695,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": "9515f92722a45963dd8ab06c4f030e0a34dd5ca9",
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "web_kiosk": {
     "digest_issue": null,
@@ -29444,10 +29450,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "yandex_alice": {
     "digest_issue": null,
@@ -33647,10 +33654,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "yandex_music": {
     "digest_issue": null,
@@ -37850,10 +37858,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": "396fd9da263aed630e24a9ea2ffff54ca95d8881",
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -42053,10 +42062,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": "9515f92722a45963dd8ab06c4f030e0a34dd5ca9",
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "yandex_station": {
     "digest_issue": null,
@@ -46256,10 +46266,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": "5fe80ee2fefed0aa2a5bd1cc611e25571c2fc987",
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -50459,10 +50470,11 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": "4651281c23ba7632a4b927e717433cb00d705cce",
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -54662,9 +54674,10 @@
       8951,
       8956,
       8955,
-      8952
+      8952,
+      8950
     ],
     "last_synced_sha": "396fd9da263aed630e24a9ea2ffff54ca95d8881",
-    "pulls_cursor": "2026-12-13T03:04:33Z"
+    "pulls_cursor": "2026-12-13T11:50:02Z"
   }
 }
