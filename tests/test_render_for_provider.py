@@ -287,7 +287,7 @@ def test_music_providers_render_shared_async_dependency(tmp_path: Path) -> None:
         )
 
 
-def test_fastmcp_renders_community_catalog_workflow() -> None:
+def test_community_catalog_providers_render_catalog_workflow() -> None:
     """Only providers with community_catalog: true receive catalog.yml."""
     from scripts.distribute import render_wrappers
 
@@ -303,13 +303,52 @@ def test_fastmcp_renders_community_catalog_workflow() -> None:
 
     msx = next(p for p in registry["providers"] if p["domain"] == "msx_bridge")
     rendered_msx = render_wrappers(msx, registry["providers"])
-    assert ".github/workflows/catalog.yml" not in rendered_msx
+    assert ".github/workflows/catalog.yml" in rendered_msx
+    msx_catalog = yaml.safe_load(rendered_msx[".github/workflows/catalog.yml"])
+    assert msx_catalog["jobs"]["catalog"]["with"] == {
+        "folder": "provider",
+        "channel": "nightly",
+    }
     msx_project = tomllib.loads(rendered_msx["pyproject.toml"])
     assert "segno==1.6.6" in msx_project["project"]["dependencies"]
 
     yandex = next(p for p in registry["providers"] if p["domain"] == "yandex_music")
     rendered_ym = render_wrappers(yandex, registry["providers"])
     assert ".github/workflows/catalog.yml" not in rendered_ym
+
+
+def test_msx_bridge_community_catalog_has_no_server_sync() -> None:
+    """MSX Bridge moved to the community catalog: no server sync or backport."""
+    from scripts.distribute import render_wrappers
+
+    registry = yaml.safe_load((REPO_ROOT / "providers.yml").read_text())
+    provider = next(p for p in registry["providers"] if p["domain"] == "msx_bridge")
+    assert provider.get("community_catalog") is True
+    assert "upstream_guard_baseline" not in provider
+    assert {
+        ".github/workflows/sync-to-fork.yml",
+        ".github/workflows/backport.yml",
+    } <= set(provider.get("legacy_files", []))
+
+    rendered = render_wrappers(provider, registry["providers"])
+    jobs = yaml.safe_load(rendered[".github/workflows/pipeline.yml"])["jobs"]
+    assert "sync-integration" not in jobs
+    assert "sync-upstream" not in jobs
+    assert "gate" in jobs
+    assert "release" in jobs
+    assert ".github/workflows/sync-to-fork.yml" not in rendered
+    assert ".github/workflows/backport.yml" not in rendered
+
+
+def test_msx_bridge_manual_sync_and_backport_wrappers_are_skipped(
+    tmp_path: Path,
+) -> None:
+    """The moved provider no longer receives server sync workflows."""
+    for template in ("sync-to-fork.yml.j2", "backport.yml.j2"):
+        result = _run("msx_bridge", tmp_path / template, template)
+        assert result.returncode == 0, result.stderr
+        assert not (tmp_path / template / template[:-3]).exists()
+        assert f"Skipped {template}" in result.stdout
 
 
 def test_yandex_music_distribution_preserves_reviewed_sync_baseline() -> None:
