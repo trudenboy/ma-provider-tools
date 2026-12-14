@@ -307,6 +307,10 @@ providers:
     manifest_path: provider/manifest.json
     provider_path: provider/
     provider_type: plugin_provider
+    community_catalog: true
+    # Moved out of music-assistant/server into the community catalog on
+    # 2026-12-09; this repository is now the source of truth, so server
+    # forward-sync, reverse-sync radar and backport wrappers are disabled.
     locale: ru
     python_version: "3.14"
     runtime_dependencies:
@@ -341,8 +345,14 @@ providers:
     skip_wrappers:
       - sync-from-upstream.yml.j2
       - upstream-pr.yml.j2
+      - sync-to-fork.yml.j2
+      - backport.yml.j2
       - rebuild-integration.yml.j2
       - sync-kion-from-yandex.yml.j2
+      - docs/configuration.md.j2
+    legacy_files:
+      - .github/workflows/sync-to-fork.yml
+      - .github/workflows/backport.yml
 
   - domain: yandex_alice
     display_name: Yandex Alice

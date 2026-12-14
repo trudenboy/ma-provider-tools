@@ -24,11 +24,7 @@ uv run pytest tests/ -v --cov={{ provider_path }} --cov-report=term-missing
 | `test-*` | Запускает pytest с проверкой покрытия, загружает отчёт в Codecov |
 | `lint-*` | Запускает ruff, mypy, codespell, pre-commit |
 
-{% if provider_type == 'music_provider' %}
-Тесты запускаются на основе `music-assistant/server@dev` (без форка — лёгкий CI).
-{%- else %}
-Тесты запускаются на основе `trudenboy/ma-server@dev` (форк с поддержкой плагинов — полный CI с ruff + mypy).
-{% endif %}
+Тесты запускаются на основе официального `music-assistant/server@dev` (полный CI с ruff + mypy).
 
 ## Инструменты
 
@@ -105,11 +101,7 @@ Every push and pull request triggers two parallel jobs via `test.yml`:
 | `test-*` | Runs pytest with coverage, uploads report to Codecov |
 | `lint-*` | Runs ruff, mypy, codespell, pre-commit |
 
-{% if provider_type == 'music_provider' %}
-Tests run against `music-assistant/server@dev` (no fork — lightweight CI).
-{%- else %}
-Tests run against `trudenboy/ma-server@dev` (plugin-enabled fork — full CI with ruff + mypy).
-{% endif %}
+Tests run against the official `music-assistant/server@dev` (full CI with ruff + mypy).
 
 ## Tools
 
