@@ -50,6 +50,7 @@ def main() -> int:
         "python_version": base.get("python_version", "3.12"),
         "test_needs_ffmpeg": base.get("test_needs_ffmpeg"),
         "ma_source_overlay": base.get("ma_source_overlay", False),
+        "community_catalog": base.get("community_catalog", False),
         "upstream_guard_baseline": base.get("upstream_guard_baseline", ""),
         "upstream_exclude_version": base.get("upstream_exclude_version", False),
         "github_description": base.get("github_description", ""),

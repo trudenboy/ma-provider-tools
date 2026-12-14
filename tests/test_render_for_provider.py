@@ -351,6 +351,99 @@ def test_msx_bridge_manual_sync_and_backport_wrappers_are_skipped(
         assert f"Skipped {template}" in result.stdout
 
 
+def test_yandex_smarthome_community_catalog_has_no_server_sync() -> None:
+    """Yandex Smart Home moved to the community catalog: no server sync or backport."""
+    from scripts.distribute import render_wrappers
+
+    registry = yaml.safe_load((REPO_ROOT / "providers.yml").read_text())
+    provider = next(
+        p for p in registry["providers"] if p["domain"] == "yandex_smarthome"
+    )
+    assert provider.get("community_catalog") is True
+    assert "upstream_guard_baseline" not in provider
+    assert {
+        ".github/workflows/sync-to-fork.yml",
+        ".github/workflows/backport.yml",
+    } <= set(provider.get("legacy_files", []))
+
+    rendered = render_wrappers(provider, registry["providers"])
+    jobs = yaml.safe_load(rendered[".github/workflows/pipeline.yml"])["jobs"]
+    assert "sync-integration" not in jobs
+    assert "sync-upstream" not in jobs
+    assert "gate" in jobs
+    assert "release" in jobs
+    assert ".github/workflows/catalog.yml" in rendered
+    assert ".github/workflows/sync-to-fork.yml" not in rendered
+    assert ".github/workflows/backport.yml" not in rendered
+    # The provider keeps its own detailed configuration page.
+    assert "docs-site/src/content/docs/configuration.md" not in rendered
+
+
+def test_yandex_smarthome_community_catalog_docs_drop_upstream_sync_text() -> None:
+    """Generated guides for a community-catalog provider describe the catalog, not inlining."""
+    from scripts._wrapper_env import make_env
+    from scripts.distribute import render_wrappers
+
+    registry = yaml.safe_load((REPO_ROOT / "providers.yml").read_text())
+    provider = next(
+        p for p in registry["providers"] if p["domain"] == "yandex_smarthome"
+    )
+    rendered = render_wrappers(provider, registry["providers"])
+
+    agents = rendered["AGENTS.md"]
+    assert "community-catalog" in agents
+    assert "Reverse-sync (incoming)" not in agents
+    assert "intended to be inlined" not in agents
+    assert "## Upstream PR Body Format" not in agents
+    assert "no upstream PR workflow" in agents
+
+    contributing = rendered["docs-site/src/content/docs/contributing.md"]
+    assert "community catalog" in contributing
+    assert "reverse-sync bot" not in contributing
+    assert "is also inlined" not in contributing
+
+    index = rendered["docs-site/src/content/docs/index.md"]
+    assert "## Установка" in index
+    assert "community catalog" in index
+
+    development = rendered["docs-site/src/content/docs/development.md"]
+    assert "Community catalog проверяет новый релиз" in development
+    assert "trudenboy/ma-server" not in development
+
+    copilot = rendered[".github/copilot-instructions.md"]
+    assert "community catalog" in copilot
+    assert "later inlined upstream" not in copilot
+
+    skill = rendered[".claude/skills/ma-upstream-standards/SKILL.md"]
+    assert "the upstream sync" not in skill
+
+    env = make_env()
+    ai_policy = env.get_template("AI_POLICY.md.j2").render(
+        domain="yandex_smarthome",
+        display_name="Yandex Smart Home",
+        community_catalog=True,
+    )
+    assert "not inlined into `music-assistant/server`" in ai_policy
+    assert "is eventually inlined into" not in ai_policy
+
+
+def test_inline_provider_keeps_upstream_sync_docs() -> None:
+    """Providers still inlined upstream keep the reverse-sync guidance."""
+    from scripts.distribute import render_wrappers
+
+    registry = yaml.safe_load((REPO_ROOT / "providers.yml").read_text())
+    provider = next(p for p in registry["providers"] if p["domain"] == "yandex_music")
+    rendered = render_wrappers(provider, registry["providers"])
+
+    agents = rendered["AGENTS.md"]
+    assert "Reverse-sync (incoming)" in agents
+    assert "intended to be inlined" in agents
+    assert "## Upstream PR Body Format" in agents
+    contributing = rendered["docs-site/src/content/docs/contributing.md"]
+    assert "reverse-sync bot" in contributing
+    assert "is also inlined" in contributing
+
+
 def test_yandex_music_distribution_preserves_reviewed_sync_baseline() -> None:
     """All Music sync entrypoints use the reviewed tree and retain the guard."""
     from scripts.distribute import render_wrappers

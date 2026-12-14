@@ -33,6 +33,30 @@ Provider created and maintained by [TrudenBoy](https://github.com/TrudenBoy).
 {% if locale == 'ru' %}**Связанные провайдеры:**{% else %}**Related providers:**{% endif %} {% for d in related_providers %}{% set p = (all_providers | selectattr('domain', 'equalto', d) | first) %}[{{ p.display_name }}](https://github.com/{{ p.repo }}){% if not loop.last %} · {% endif %}{% endfor %}
 {% endif %}
 
+{% if community_catalog | default(false) %}
+## {% if locale == 'ru' %}Установка{% else %}Installation{% endif %}
+
+{% if locale == 'ru' %}
+Провайдер распространяется через [Music Assistant Community Catalog](https://github.com/music-assistant/community-catalog) и доступен в Music Assistant 2.11+ (включая beta и nightly).
+
+1. Войдите в Music Assistant под учётной записью администратора и откройте **Настройки → Marketplace**.
+2. Включите community catalog: нажмите **Enable** на карточке внизу вкладки **Discover** или **Enable the community catalog** в меню ⋮ и подтвердите предупреждение.
+3. Найдите **{{ display_name }}** с меткой **Community** на вкладке **{% if provider_type == 'music_provider' %}Music sources{% elif provider_type == 'player_provider' %}Player support{% else %}Plugins{% endif %}** и нажмите **Add** (также доступно через **Настройки → {% if provider_type == 'music_provider' %}Источники музыки{% elif provider_type == 'player_provider' %}Плееры{% else %}Плагины{% endif %} → Добавить**).
+4. Подтвердите установку и следуйте инструкциям по настройке.
+
+> Если провайдер уже был настроен во встроенной версии Music Assistant, после обновления он автоматически установится из community catalog с сохранением настроек — даже если сам каталог выключен.
+{% else %}
+The provider is distributed through the [Music Assistant Community Catalog](https://github.com/music-assistant/community-catalog) and is available in Music Assistant 2.11+ (including the beta and nightly channels).
+
+1. Sign in to Music Assistant as an administrator and open **Settings → Marketplace**.
+2. Enable the community catalog: click **Enable** on the card at the bottom of the **Discover** tab, or **Enable the community catalog** in the ⋮ menu, and confirm the warning.
+3. Open the **{% if provider_type == 'music_provider' %}Music sources{% elif provider_type == 'player_provider' %}Player support{% else %}Plugins{% endif %}** tab, find **{{ display_name }}** (marked **Community**) and click **Add** (or use **Settings → {% if provider_type == 'music_provider' %}Music{% elif provider_type == 'player_provider' %}Player support{% else %}Plugins{% endif %} → Add**).
+4. Confirm the installation and follow the setup instructions.
+
+> If the provider was previously set up in Music Assistant, updating installs it from the community catalog automatically and keeps its settings — even when the community catalog is switched off.
+{% endif %}
+{% endif %}
+
 {% if provider_type == 'music_provider' %}
 ## {% if locale == 'ru' %}Возможности{% else %}Features{% endif %}
 
