@@ -105,6 +105,7 @@ jobs:
 {%- endraw %}
     secrets: inherit
 
+{% if not (community_catalog | default(false)) %}
   # ── 4a. Sync to integration/dev (always after gate passes) ──────────────
   sync-integration:
     needs: [prepare, gate, release]
@@ -147,6 +148,10 @@ jobs:
     secrets: inherit
 
   # ── 5. Report pipeline failure ──────────────────────────────────────────
+{% else %}
+  # Community-catalog provider: no server or integration-fork sync jobs.
+  # ── 4. Report pipeline failure ──────────────────────────────────────────
+{% endif %}
   report-failure:
     needs: [prepare, gate]
     if: {% raw %}${{ always() && needs.gate.result == 'failure' }}{% endraw %}

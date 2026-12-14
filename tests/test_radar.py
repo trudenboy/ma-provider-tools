@@ -86,6 +86,58 @@ def test_select_unhandled_filters_handled_and_cursor():
     assert [p["number"] for p in out] == [101]
 
 
+def test_scheduled_run_skips_community_catalog_provider(monkeypatch, tmp_path):
+    """A provider moved to the community catalog is no longer reverse-synced."""
+    providers = tmp_path / "providers.yml"
+    providers.write_text(
+        "providers:\n"
+        "  - domain: fastmcp_server\n"
+        "    repo: trudenboy/ma-provider-mcp\n"
+        "    default_branch: dev\n"
+        "    provider_path: provider/\n"
+        "    community_catalog: true\n"
+        "  - domain: yandex_music\n"
+        "    repo: trudenboy/ma-provider-yandex-music\n"
+        "    default_branch: dev\n"
+        "    provider_path: provider/\n"
+    )
+    state = tmp_path / "reverse-sync.json"
+    state.write_text("{}")
+    anchored: list[str] = []
+
+    monkeypatch.setattr(r, "PROVIDERS_PATH", str(providers))
+    monkeypatch.setattr(r, "STATE_PATH", str(state))
+    monkeypatch.setattr(r, "_upstream_default_branch", lambda: "dev")
+    monkeypatch.setattr(
+        r, "_anchor", lambda domain, default_branch: anchored.append(domain) or None
+    )
+    monkeypatch.setattr(r, "_merged_prs", lambda default_branch, cursor: [])
+
+    assert r.run() == 0
+    assert anchored == ["yandex_music"]
+
+
+def test_targeted_retry_refuses_community_catalog_provider(monkeypatch, tmp_path):
+    """The manual retry path cannot bypass the community-catalog sync disable."""
+    providers = tmp_path / "providers.yml"
+    providers.write_text(
+        "providers:\n"
+        "  - domain: fastmcp_server\n"
+        "    repo: trudenboy/ma-provider-mcp\n"
+        "    default_branch: dev\n"
+        "    provider_path: provider/\n"
+        "    community_catalog: true\n"
+    )
+    state = tmp_path / "reverse-sync.json"
+    state.write_text("{}")
+    monkeypatch.setattr(r, "PROVIDERS_PATH", str(providers))
+    monkeypatch.setattr(r, "STATE_PATH", str(state))
+    monkeypatch.setattr(r, "_upstream_pr", lambda number: _merged_target_pr())
+
+    with pytest.raises(ValueError, match="community catalog"):
+        r.run(retry_domain="fastmcp_server", retry_pr="5782")
+
+
 def test_upstream_default_branch_valid(monkeypatch):
     monkeypatch.setattr(r, "_gh", lambda args: "main\n")
     assert r._upstream_default_branch() == "main"

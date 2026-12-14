@@ -15,7 +15,9 @@ SCRIPT = REPO_ROOT / "scripts" / "render_for_provider.py"
 BASELINE = "f80e6abaad97ca75fd8bb8b5eadf8ae88ada9cea"
 
 
-def _run(domain: str, out_dir: Path, *templates: str) -> subprocess.CompletedProcess[str]:
+def _run(
+    domain: str, out_dir: Path, *templates: str
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [
             sys.executable,
@@ -130,7 +132,7 @@ def test_fastmcp_init_validates_source_imports(tmp_path: Path) -> None:
     assert result.returncode == 0, result.stderr
     script = (tmp_path / "scripts" / "docker-init.sh").read_text()
 
-    assert "export PYTHONPATH=\"/ma-server${PYTHONPATH:+:$PYTHONPATH}\"" in script
+    assert 'export PYTHONPATH="/ma-server${PYTHONPATH:+:$PYTHONPATH}"' in script
     assert "/ma-server/music_assistant/providers/fastmcp_server/*" in script
     assert "ln -s /tmp/provider" not in script
 
@@ -142,7 +144,7 @@ def test_ordinary_provider_init_keeps_symlink_mode(tmp_path: Path) -> None:
     script = (tmp_path / "scripts" / "docker-init.sh").read_text()
 
     assert "ln -s /tmp/provider" in script
-    assert "export PYTHONPATH=\"/ma-server" not in script
+    assert 'export PYTHONPATH="/ma-server' not in script
 
 
 def _rendered_pipeline(domain: str, tmp_path: Path) -> dict:
@@ -151,10 +153,13 @@ def _rendered_pipeline(domain: str, tmp_path: Path) -> dict:
     return yaml.safe_load((tmp_path / "pipeline.yml").read_text())
 
 
-def test_fastmcp_pipeline_passes_upstream_guard_baseline(tmp_path: Path) -> None:
+def test_fastmcp_pipeline_has_no_server_sync_jobs(tmp_path: Path) -> None:
+    """A community-catalog provider no longer syncs into the server or fork."""
     jobs = _rendered_pipeline("fastmcp_server", tmp_path)["jobs"]
-    assert jobs["sync-integration"]["with"]["upstream_guard_baseline"] == BASELINE
-    assert jobs["sync-upstream"]["with"]["upstream_guard_baseline"] == BASELINE
+    assert "sync-integration" not in jobs
+    assert "sync-upstream" not in jobs
+    assert "gate" in jobs
+    assert "release" in jobs
 
 
 def test_ordinary_pipeline_has_no_upstream_guard_baseline(tmp_path: Path) -> None:
@@ -163,16 +168,17 @@ def test_ordinary_pipeline_has_no_upstream_guard_baseline(tmp_path: Path) -> Non
     assert "upstream_guard_baseline" not in jobs["sync-upstream"]["with"]
 
 
-def test_distributor_renders_fastmcp_pipeline_with_baseline() -> None:
+def test_distributor_renders_fastmcp_without_server_sync() -> None:
     from scripts.distribute import render_wrappers
 
     registry = yaml.safe_load((REPO_ROOT / "providers.yml").read_text())
-    provider = next(
-        p for p in registry["providers"] if p["domain"] == "fastmcp_server"
-    )
+    provider = next(p for p in registry["providers"] if p["domain"] == "fastmcp_server")
     rendered = render_wrappers(provider, registry["providers"])
     jobs = yaml.safe_load(rendered[".github/workflows/pipeline.yml"])["jobs"]
-    assert jobs["sync-integration"]["with"]["upstream_guard_baseline"] == BASELINE
+    assert "sync-integration" not in jobs
+    assert "sync-upstream" not in jobs
+    assert ".github/workflows/sync-to-fork.yml" not in rendered
+    assert ".github/workflows/backport.yml" not in rendered
 
 
 def test_ynison_distribution_preserves_guard_for_all_sync_entrypoints() -> None:
@@ -218,9 +224,11 @@ def _rendered_manual_sync(domain: str, tmp_path: Path) -> dict:
     return yaml.safe_load((tmp_path / "sync-to-fork.yml").read_text())
 
 
-def test_fastmcp_manual_sync_passes_upstream_guard_baseline(tmp_path: Path) -> None:
-    job = _rendered_manual_sync("fastmcp_server", tmp_path)["jobs"]["sync"]
-    assert job["with"]["upstream_guard_baseline"] == BASELINE
+def test_fastmcp_manual_sync_wrapper_is_skipped(tmp_path: Path) -> None:
+    result = _run("fastmcp_server", tmp_path, "sync-to-fork.yml.j2")
+    assert result.returncode == 0, result.stderr
+    assert not (tmp_path / "sync-to-fork.yml").exists()
+    assert "Skipped sync-to-fork.yml.j2" in result.stdout
 
 
 def test_ordinary_manual_sync_has_no_upstream_guard_baseline(tmp_path: Path) -> None:
@@ -234,9 +242,11 @@ def _rendered_backport(domain: str, tmp_path: Path) -> dict:
     return yaml.safe_load((tmp_path / "backport.yml").read_text())
 
 
-def test_fastmcp_backport_passes_upstream_guard_baseline(tmp_path: Path) -> None:
-    job = _rendered_backport("fastmcp_server", tmp_path)["jobs"]["backport"]
-    assert job["with"]["upstream_guard_baseline"] == BASELINE
+def test_fastmcp_backport_wrapper_is_skipped(tmp_path: Path) -> None:
+    result = _run("fastmcp_server", tmp_path, "backport.yml.j2")
+    assert result.returncode == 0, result.stderr
+    assert not (tmp_path / "backport.yml").exists()
+    assert "Skipped backport.yml.j2" in result.stdout
 
 
 def test_ordinary_backport_has_no_upstream_guard_baseline(tmp_path: Path) -> None:
@@ -272,7 +282,9 @@ def test_music_providers_render_shared_async_dependency(tmp_path: Path) -> None:
         provider = next(p for p in registry["providers"] if p["domain"] == domain)
         rendered = render_wrappers(provider, registry["providers"])
         distributed = tomllib.loads(rendered["pyproject.toml"])
-        assert distributed["project"]["dependencies"] == project["project"]["dependencies"]
+        assert (
+            distributed["project"]["dependencies"] == project["project"]["dependencies"]
+        )
 
 
 def test_fastmcp_renders_community_catalog_workflow() -> None:
@@ -301,7 +313,6 @@ def test_fastmcp_renders_community_catalog_workflow() -> None:
 
 
 def test_yandex_music_distribution_preserves_reviewed_sync_baseline() -> None:
-
     """All Music sync entrypoints use the reviewed tree and retain the guard."""
     from scripts.distribute import render_wrappers
 
@@ -320,7 +331,10 @@ def test_yandex_music_distribution_preserves_reviewed_sync_baseline() -> None:
         assert job["with"]["upstream_guard_baseline"] == (
             "406771ec9138f32954e347f8d4b2fec9ecf51005"
         )
-    assert manual[True]["workflow_dispatch"]["inputs"]["ack_upstream_ahead"]["default"] is False
+    assert (
+        manual[True]["workflow_dispatch"]["inputs"]["ack_upstream_ahead"]["default"]
+        is False
+    )
     assert all(
         "ack_upstream_ahead" not in pipeline["jobs"][name]["with"]
         for name in ("sync-integration", "sync-upstream")
@@ -346,7 +360,10 @@ def test_kion_music_distribution_preserves_reviewed_sync_baseline() -> None:
         assert job["with"]["upstream_guard_baseline"] == (
             "d22d28c087ded4289c67c8121c7697f02d9f6e62"
         )
-    assert manual[True]["workflow_dispatch"]["inputs"]["ack_upstream_ahead"]["default"] is False
+    assert (
+        manual[True]["workflow_dispatch"]["inputs"]["ack_upstream_ahead"]["default"]
+        is False
+    )
     assert all(
         "ack_upstream_ahead" not in pipeline["jobs"][name]["with"]
         for name in ("sync-integration", "sync-upstream")
