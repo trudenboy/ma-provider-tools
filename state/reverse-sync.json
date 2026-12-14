@@ -4225,10 +4225,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -8456,10 +8458,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": "9515f92722a45963dd8ab06c4f030e0a34dd5ca9",
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "filesystem_yandex_disk": {
     "digest_issue": null,
@@ -13165,10 +13169,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": "340ec92f3d604eb02585f005e13ff8482faf5261",
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -17396,10 +17402,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": "658bb9993545e0e82b888abbcef2d0743db451b4",
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "ma_server": {
     "digest_issue": null,
@@ -21627,10 +21635,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -25858,10 +25868,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": "9515f92722a45963dd8ab06c4f030e0a34dd5ca9",
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "web_kiosk": {
     "digest_issue": null,
@@ -29640,10 +29652,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "yandex_alice": {
     "digest_issue": null,
@@ -33871,10 +33885,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "yandex_music": {
     "digest_issue": null,
@@ -38102,10 +38118,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
-    "last_synced_sha": "396fd9da263aed630e24a9ea2ffff54ca95d8881",
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "last_synced_sha": "052d826ced50f37edf00821d273320c5aaf0a24f",
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -42333,10 +42351,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": "9515f92722a45963dd8ab06c4f030e0a34dd5ca9",
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "yandex_station": {
     "digest_issue": null,
@@ -46564,10 +46584,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": "658bb9993545e0e82b888abbcef2d0743db451b4",
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -50795,10 +50817,12 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": "4651281c23ba7632a4b927e717433cb00d705cce",
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -55026,9 +55050,11 @@
       8984,
       8985,
       8992,
-      8921
+      8921,
+      8911,
+      8912
     ],
     "last_synced_sha": "396fd9da263aed630e24a9ea2ffff54ca95d8881",
-    "pulls_cursor": "2026-12-14T05:57:05Z"
+    "pulls_cursor": "2026-12-14T08:03:02Z"
   }
 }
