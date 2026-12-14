@@ -283,6 +283,10 @@ def _targeted_inputs(
     providers = [prov for prov in registry["providers"] if prov["domain"] == domain]
     if len(providers) != 1:
         raise ValueError(f"unknown retry_domain: {domain}")
+    if providers[0].get("community_catalog"):
+        raise ValueError(
+            f"provider {domain!r} is in the community catalog and has no upstream sync"
+        )
     try:
         number = int(raw_pr)
     except (TypeError, ValueError) as exc:
@@ -309,6 +313,8 @@ def run(retry_domain: str | None = None, retry_pr: int | str | None = None) -> i
 
         default_branch_up = _upstream_default_branch()
         for prov in registry["providers"]:
+            if prov.get("community_catalog"):
+                continue
             domain = prov["domain"]
             entry = st.entry(data, domain)
 

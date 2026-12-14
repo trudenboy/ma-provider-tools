@@ -58,6 +58,7 @@ def build_context(domain: str) -> dict:
         "extra_test_dependencies": provider.get("extra_test_dependencies", []),
         "test_needs_ffmpeg": provider.get("test_needs_ffmpeg"),
         "ma_source_overlay": provider.get("ma_source_overlay", False),
+        "community_catalog": provider.get("community_catalog", False),
         "upstream_guard_baseline": provider.get("upstream_guard_baseline", ""),
         "upstream_exclude_version": provider.get("upstream_exclude_version", False),
         "all_providers": [
