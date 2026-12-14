@@ -399,7 +399,7 @@ providers:
     locale: ru
     python_version: "3.14"
     runtime_dependencies:
-      - "ya-passport-auth[ma]==2.2.0"
+      - "ya-passport-auth==2.2.0"
     extra_test_dependencies:
       - "hass-client==1.4.1"
       - "aiohttp>=3.9.0"

@@ -208,6 +208,7 @@ def test_ynison_distribution_preserves_guard_for_all_sync_entrypoints() -> None:
     )
     # Wrapper recovery must preserve the core import dependency added in v4.3.4.
     project = tomllib.loads(rendered["pyproject.toml"])
+    assert project["project"]["dependencies"] == ["ya-passport-auth==2.2.0"]
     assert "hass-client==1.4.1" in project["project"]["optional-dependencies"]["test"]
 
 
