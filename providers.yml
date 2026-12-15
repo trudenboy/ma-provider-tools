@@ -223,6 +223,9 @@ providers:
     provider_type: player_provider
     locale: en
     python_version: "3.14"
+    runtime_dependencies:
+      - "segno==1.6.6"
+    community_catalog: true
     service_url: https://github.com/trudenboy/ma-provider-web-kiosk
     auth_method: "None"
     max_quality: "Source quality (passthrough)"
@@ -249,9 +252,14 @@ providers:
     skip_wrappers:
       - sync-from-upstream.yml.j2
       - upstream-pr.yml.j2
+      - sync-to-fork.yml.j2
+      - backport.yml.j2
       - rebuild-integration.yml.j2
       - sync-kion-from-yandex.yml.j2
       - docs/configuration.md.j2
+    legacy_files:
+      - .github/workflows/sync-to-fork.yml
+      - .github/workflows/backport.yml
 
   - domain: yandex_station
     display_name: Yandex Station
@@ -363,6 +371,7 @@ providers:
     provider_type: plugin_provider
     locale: ru
     python_version: "3.14"
+    community_catalog: true
     runtime_dependencies:
       - "ya-passport-auth==2.2.1"
       - "ya-dialogs-api>=2.0.0"
@@ -398,8 +407,13 @@ providers:
     skip_wrappers:
       - sync-from-upstream.yml.j2
       - upstream-pr.yml.j2
+      - sync-to-fork.yml.j2
+      - backport.yml.j2
       - rebuild-integration.yml.j2
       - sync-kion-from-yandex.yml.j2
+    legacy_files:
+      - .github/workflows/sync-to-fork.yml
+      - .github/workflows/backport.yml
 
   - domain: yandex_ynison
     display_name: Yandex Music Connect (Ynison)
