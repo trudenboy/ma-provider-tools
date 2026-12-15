@@ -480,6 +480,32 @@ def test_alice_and_web_kiosk_community_catalog_have_no_server_sync(domain: str) 
         assert "segno==1.6.6" in project["project"]["dependencies"]
 
 
+def test_telegram_community_catalog_rendering() -> None:
+    """Telegram plugin provider renders community catalog workflows without server sync."""
+    from scripts.distribute import render_wrappers
+
+    registry = yaml.safe_load((REPO_ROOT / "providers.yml").read_text())
+    provider = next(p for p in registry["providers"] if p["domain"] == "telegram")
+    assert provider.get("community_catalog") is True
+    assert provider.get("python_version") == "3.14"
+
+    rendered = render_wrappers(provider, registry["providers"])
+    catalog = yaml.safe_load(rendered[".github/workflows/catalog.yml"])
+    assert catalog["jobs"]["catalog"]["with"] == {
+        "folder": "provider",
+        "channel": "nightly",
+    }
+    assert ".github/workflows/sync-to-fork.yml" not in rendered
+    assert ".github/workflows/backport.yml" not in rendered
+
+    test_wf = yaml.safe_load(rendered[".github/workflows/test.yml"])
+    assert test_wf["jobs"]["test"]["with"]["needs_ffmpeg"] == "false"
+
+    project = tomllib.loads(rendered["pyproject.toml"])
+    assert project["project"]["requires-python"] == ">=3.14"
+    assert project["project"]["dependencies"] == []
+
+
 def test_inline_provider_keeps_upstream_sync_docs() -> None:
     """Providers still inlined upstream keep the reverse-sync guidance."""
     from scripts.distribute import render_wrappers
