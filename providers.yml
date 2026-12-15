@@ -662,3 +662,49 @@ providers:
       - upstream-pr.yml.j2
       - rebuild-integration.yml.j2
       - sync-kion-from-yandex.yml.j2
+
+  - domain: telegram
+    display_name: Telegram
+    repo: trudenboy/ma-provider-telegram
+    default_branch: dev
+    manifest_path: provider/manifest.json
+    provider_path: provider/
+    provider_type: plugin_provider
+    community_catalog: true
+    test_needs_ffmpeg: false
+    locale: en
+    python_version: "3.14"
+    codespell_ignore_words: "hass,sendspin,startapp,initdata,"
+    service_url: https://core.telegram.org/bots/webapps
+    auth_method: "Telegram Bot Token + MA join codes / JWT"
+    max_quality: "Sendspin (Opus/FLAC) + Telegram native audio fallback"
+    features:
+      - label: "Telegram Mini App player and remote control (WebRTC + Direct HTTPS)"
+      - label: "Long-polling Telegram bot (no webhook or public IP required)"
+      - label: "Live Now Playing HTML Widgets in chat (Bot API 10.4)"
+      - label: "Party Mode & guest access via MA join codes"
+      - label: "Browser audio via Sendspin (WebRTC/WSS) and native sendAudio fallback"
+    github_description: "Telegram bot & Mini App plugin for Music Assistant — remote control, HTML widgets, Party Mode, Sendspin playback"
+    github_topics:
+      - music-assistant
+      - home-assistant
+      - python
+      - plugin-provider
+      - telegram
+      - telegram-bot
+      - telegram-mini-app
+      - sendspin
+      - webrtc
+      - smart-home
+      - remote-control
+    related_providers:
+      - web_kiosk
+      - fastmcp_server
+    skip_wrappers:
+      - sync-from-upstream.yml.j2
+      - upstream-pr.yml.j2
+      - sync-to-fork.yml.j2
+      - backport.yml.j2
+      - rebuild-integration.yml.j2
+      - sync-kion-from-yandex.yml.j2
+      - docs/configuration.md.j2
