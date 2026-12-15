@@ -679,12 +679,12 @@ providers:
     auth_method: "Telegram Bot Token + MA join codes / JWT"
     max_quality: "Sendspin (Opus/FLAC) + Telegram native audio fallback"
     features:
-      - label: "Telegram Mini App player and remote control (WebRTC + Direct HTTPS)"
+      - label: "Telegram Mini App remote control (WebRTC Remote Access + Direct HTTPS)"
       - label: "Long-polling Telegram bot (no webhook or public IP required)"
-      - label: "Live Now Playing HTML Widgets in chat (Bot API 10.4)"
-      - label: "Party Mode & guest access via MA join codes"
-      - label: "Browser audio via Sendspin (WebRTC/WSS) and native sendAudio fallback"
-    github_description: "Telegram bot & Mini App plugin for Music Assistant — remote control, HTML widgets, Party Mode, Sendspin playback"
+      - label: "1-click Telegram pairing & guided 3-step setup flow (EN + ru_RU)"
+      - label: "Built-in Telegram Connect page (diagnostics, 1-click invites, user management)"
+      - label: "Interactive chat playback controls (/now, /players, /search, /invite)"
+    github_description: "Telegram bot & Mini App remote for Music Assistant — Direct HTTPS & WebRTC, 1-click pairing, chat controls"
     github_topics:
       - music-assistant
       - home-assistant
@@ -707,4 +707,13 @@ providers:
       - backport.yml.j2
       - rebuild-integration.yml.j2
       - sync-kion-from-yandex.yml.j2
+      - docs-site/package.json.j2
+      - docs-site/astro.config.mjs.j2
+      - docs/index.md.j2
       - docs/configuration.md.j2
+      - docs/known-issues.md.j2
+      - docs/development.md.j2
+      - docs/dev-docker.md.j2
+      - docs/testing.md.j2
+      - contributing.md.j2
+      - docs/incident-management.md.j2
