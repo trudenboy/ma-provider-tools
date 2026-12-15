@@ -65,8 +65,6 @@ providers:
       - docs/configuration.md.j2
 
   - domain: kion_music
-    # Reviewed against v3.0.12; see docs/kion-music-upstream-baseline-2026-10-09.md.
-    upstream_guard_baseline: d22d28c087ded4289c67c8121c7697f02d9f6e62
     display_name: KION Music
     repo: trudenboy/ma-provider-kion-music
     default_branch: dev
@@ -75,6 +73,7 @@ providers:
     provider_type: music_provider
     locale: ru
     python_version: "3.14"
+    community_catalog: true
     runtime_dependencies:
       - "yandex-music[async]==3.2.3"
     service_url: https://kion.ru
@@ -104,9 +103,14 @@ providers:
     skip_wrappers:
       - sync-from-upstream.yml.j2
       - upstream-pr.yml.j2
+      - sync-to-fork.yml.j2
+      - backport.yml.j2
       - rebuild-integration.yml.j2
       - sync-kion-from-yandex.yml.j2
       - docs/configuration.md.j2
+    legacy_files:
+      - .github/workflows/sync-to-fork.yml
+      - .github/workflows/backport.yml
 
   - domain: zvuk_music
     display_name: Zvuk Music
