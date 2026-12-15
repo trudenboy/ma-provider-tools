@@ -4253,10 +4253,13 @@
       9001,
       8904,
       9005,
-      9014
+      9014,
+      9009,
+      9015,
+      9017
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-15T11:45:25Z"
+    "pulls_cursor": "2026-12-15T15:31:27Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -13233,10 +13236,13 @@
       9001,
       8904,
       9005,
-      9014
+      9014,
+      9009,
+      9015,
+      9017
     ],
     "last_synced_sha": "340ec92f3d604eb02585f005e13ff8482faf5261",
-    "pulls_cursor": "2026-12-15T11:45:25Z"
+    "pulls_cursor": "2026-12-15T15:31:27Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -17492,10 +17498,13 @@
       9001,
       8904,
       9005,
-      9014
+      9014,
+      9009,
+      9015,
+      9017
     ],
     "last_synced_sha": "658bb9993545e0e82b888abbcef2d0743db451b4",
-    "pulls_cursor": "2026-12-15T11:45:25Z"
+    "pulls_cursor": "2026-12-15T15:31:27Z"
   },
   "ma_server": {
     "digest_issue": null,
@@ -21751,10 +21760,13 @@
       9001,
       8904,
       9005,
-      9014
+      9014,
+      9009,
+      9015,
+      9017
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-15T11:45:25Z"
+    "pulls_cursor": "2026-12-15T15:31:27Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -38317,10 +38329,13 @@
       9001,
       8904,
       9005,
-      9014
+      9014,
+      9009,
+      9015,
+      9017
     ],
     "last_synced_sha": "08fbe395f4f2ed208b6021e9acb1d0e7be636894",
-    "pulls_cursor": "2026-12-15T11:45:25Z"
+    "pulls_cursor": "2026-12-15T15:31:27Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -46823,10 +46838,13 @@
       9001,
       8904,
       9005,
-      9014
+      9014,
+      9009,
+      9015,
+      9017
     ],
     "last_synced_sha": "08fbe395f4f2ed208b6021e9acb1d0e7be636894",
-    "pulls_cursor": "2026-12-15T11:45:25Z"
+    "pulls_cursor": "2026-12-15T15:31:27Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -51082,10 +51100,13 @@
       9001,
       8904,
       9005,
-      9014
+      9014,
+      9009,
+      9015,
+      9017
     ],
     "last_synced_sha": "08fbe395f4f2ed208b6021e9acb1d0e7be636894",
-    "pulls_cursor": "2026-12-15T11:45:25Z"
+    "pulls_cursor": "2026-12-15T15:31:27Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -55341,9 +55362,12 @@
       9001,
       8904,
       9005,
-      9014
+      9014,
+      9009,
+      9015,
+      9017
     ],
     "last_synced_sha": "396fd9da263aed630e24a9ea2ffff54ca95d8881",
-    "pulls_cursor": "2026-12-15T11:45:25Z"
+    "pulls_cursor": "2026-12-15T15:31:27Z"
   }
 }
