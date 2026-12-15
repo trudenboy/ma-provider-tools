@@ -8,6 +8,7 @@ import sys
 import tomllib
 from pathlib import Path
 
+import pytest
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -443,6 +444,40 @@ def test_yandex_smarthome_community_catalog_docs_drop_upstream_sync_text() -> No
     )
     assert "not inlined into `music-assistant/server`" in ai_policy
     assert "is eventually inlined into" not in ai_policy
+
+
+@pytest.mark.parametrize("domain", ["yandex_alice", "web_kiosk"])
+def test_alice_and_web_kiosk_community_catalog_have_no_server_sync(domain: str) -> None:
+    """Yandex Alice and Web Kiosk move to community catalog with no server sync or backport."""
+    from scripts.distribute import render_wrappers
+
+    registry = yaml.safe_load((REPO_ROOT / "providers.yml").read_text())
+    provider = next(p for p in registry["providers"] if p["domain"] == domain)
+    assert provider.get("community_catalog") is True
+    assert "upstream_guard_baseline" not in provider
+    assert {
+        ".github/workflows/sync-to-fork.yml",
+        ".github/workflows/backport.yml",
+    } <= set(provider.get("legacy_files", []))
+
+    rendered = render_wrappers(provider, registry["providers"])
+    jobs = yaml.safe_load(rendered[".github/workflows/pipeline.yml"])["jobs"]
+    assert "sync-integration" not in jobs
+    assert "sync-upstream" not in jobs
+    assert "gate" in jobs
+    assert "release" in jobs
+
+    catalog = yaml.safe_load(rendered[".github/workflows/catalog.yml"])
+    assert catalog["jobs"]["catalog"]["with"] == {
+        "folder": "provider",
+        "channel": "nightly",
+    }
+    assert ".github/workflows/sync-to-fork.yml" not in rendered
+    assert ".github/workflows/backport.yml" not in rendered
+
+    if domain == "web_kiosk":
+        project = tomllib.loads(rendered["pyproject.toml"])
+        assert "segno==1.6.6" in project["project"]["dependencies"]
 
 
 def test_inline_provider_keeps_upstream_sync_docs() -> None:
