@@ -214,8 +214,26 @@ def test_ynison_distribution_preserves_guard_for_all_sync_entrypoints() -> None:
     )
     # Wrapper recovery must preserve the core import dependency added in v4.3.4.
     project = tomllib.loads(rendered["pyproject.toml"])
-    assert project["project"]["dependencies"] == ["ya-passport-auth==2.2.0"]
+    assert project["project"]["dependencies"] == ["ya-passport-auth==2.2.1"]
     assert "hass-client==1.4.1" in project["project"]["optional-dependencies"]["test"]
+
+
+def test_all_yandex_providers_pin_ya_passport_auth_without_ma_extra(tmp_path: Path) -> None:
+    for domain in (
+        "yandex_music",
+        "yandex_station",
+        "yandex_smarthome",
+        "yandex_alice",
+        "yandex_ynison",
+    ):
+        domain_dir = tmp_path / domain
+        domain_dir.mkdir(parents=True, exist_ok=True)
+        result = _run(domain, domain_dir, "pyproject.toml.j2")
+        assert result.returncode == 0, result.stderr
+        project = tomllib.loads((domain_dir / "pyproject.toml").read_text())
+        deps = project["project"]["dependencies"]
+        assert "ya-passport-auth==2.2.1" in deps
+        assert all(not dep.startswith("ya-passport-auth[") for dep in deps)
 
 
 def _rendered_manual_sync(domain: str, tmp_path: Path) -> dict:
