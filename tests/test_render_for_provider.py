@@ -526,30 +526,30 @@ def test_yandex_music_distribution_preserves_reviewed_sync_baseline() -> None:
     )
 
 
-def test_kion_music_distribution_preserves_reviewed_sync_baseline() -> None:
-    """KION sync keeps the guard active while using its audited upstream tree."""
+def test_kion_music_community_catalog_has_no_server_sync() -> None:
+    """KION Music Stage-2 migration: community catalog enabled, no server sync or backport."""
     from scripts.distribute import render_wrappers
 
     registry = yaml.safe_load((REPO_ROOT / "providers.yml").read_text())
     provider = next(p for p in registry["providers"] if p["domain"] == "kion_music")
+    assert provider.get("community_catalog") is True
+    assert "upstream_guard_baseline" not in provider
+    assert {
+        ".github/workflows/sync-to-fork.yml",
+        ".github/workflows/backport.yml",
+    } <= set(provider.get("legacy_files", []))
+
     rendered = render_wrappers(provider, registry["providers"])
-    pipeline = yaml.safe_load(rendered[".github/workflows/pipeline.yml"])
-    manual = yaml.safe_load(rendered[".github/workflows/sync-to-fork.yml"])
-    backport = yaml.safe_load(rendered[".github/workflows/backport.yml"])
-    for job in (
-        pipeline["jobs"]["sync-integration"],
-        pipeline["jobs"]["sync-upstream"],
-        manual["jobs"]["sync"],
-        backport["jobs"]["backport"],
-    ):
-        assert job["with"]["upstream_guard_baseline"] == (
-            "d22d28c087ded4289c67c8121c7697f02d9f6e62"
-        )
-    assert (
-        manual[True]["workflow_dispatch"]["inputs"]["ack_upstream_ahead"]["default"]
-        is False
-    )
-    assert all(
-        "ack_upstream_ahead" not in pipeline["jobs"][name]["with"]
-        for name in ("sync-integration", "sync-upstream")
-    )
+    jobs = yaml.safe_load(rendered[".github/workflows/pipeline.yml"])["jobs"]
+    assert "sync-integration" not in jobs
+    assert "sync-upstream" not in jobs
+    assert "gate" in jobs
+    assert "release" in jobs
+
+    catalog = yaml.safe_load(rendered[".github/workflows/catalog.yml"])
+    assert catalog["jobs"]["catalog"]["with"] == {
+        "folder": "provider",
+        "channel": "nightly",
+    }
+    assert ".github/workflows/sync-to-fork.yml" not in rendered
+    assert ".github/workflows/backport.yml" not in rendered
