@@ -415,6 +415,8 @@ def test_yandex_smarthome_community_catalog_docs_drop_upstream_sync_text() -> No
     assert "intended to be inlined" not in agents
     assert "## Upstream PR Body Format" not in agents
     assert "no upstream PR workflow" in agents
+    assert "two layered AI policies" not in agents
+    assert "Replies to human reviewers are written by humans" not in agents
 
     contributing = rendered["docs-site/src/content/docs/contributing.md"]
     assert "community catalog" in contributing
@@ -435,6 +437,7 @@ def test_yandex_smarthome_community_catalog_docs_drop_upstream_sync_text() -> No
 
     skill = rendered[".claude/skills/ma-upstream-standards/SKILL.md"]
     assert "the upstream sync" not in skill
+    assert "not binding inside this community-catalog repo" in skill
 
     env = make_env()
     ai_policy = env.get_template("AI_POLICY.md.j2").render(
@@ -444,6 +447,21 @@ def test_yandex_smarthome_community_catalog_docs_drop_upstream_sync_text() -> No
     )
     assert "not inlined into `music-assistant/server`" in ai_policy
     assert "is eventually inlined into" not in ai_policy
+    assert "Both documents are binding" not in ai_policy
+    assert "Replies to human reviewers" not in ai_policy
+
+    inline_provider = next(
+        p for p in registry["providers"] if p["domain"] == "yandex_music"
+    )
+    inline_rendered = render_wrappers(inline_provider, registry["providers"])
+    assert "two layered AI policies" in inline_rendered["AGENTS.md"]
+    inline_ai_policy = env.get_template("AI_POLICY.md.j2").render(
+        domain="yandex_music",
+        display_name="Yandex Music",
+        community_catalog=False,
+    )
+    assert "Both documents are binding" in inline_ai_policy
+    assert "upstream wins" in inline_ai_policy
 
 
 @pytest.mark.parametrize("domain", ["yandex_alice", "web_kiosk"])

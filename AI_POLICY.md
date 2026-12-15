@@ -42,6 +42,27 @@ This document covers two things the upstream policy doesn't address directly:
    `wrappers/upstream-pr.yml.j2`). Crossing that boundary must satisfy the
    upstream policy in full.
 
+## Community-catalog providers
+
+Providers marked `community_catalog: true` in `providers.yml` are not inlined
+into `music-assistant/server`; they live in their own repositories and ship
+through the Music Assistant community catalog. They follow the simplified
+repo-local AI policy rendered from `wrappers/AI_POLICY.md.j2` and
+`wrappers/AGENTS.md.j2`:
+
+- AI tools are welcome for writing code, tests, docs, commit messages, PR
+  descriptions, and triaging review feedback.
+- Changes must pass CI and wait for a human maintainer to merge (no
+  self-merging; `distribute.yml` wrapper-sync PRs are the sole auto-merge
+  exception).
+- Never open, comment on, push to, or close anything in `music-assistant/*`
+  directly.
+- AI co-author trailers (`Co-Authored-By: <agent> ...`) are welcome as honest
+  disclosure.
+
+The upstream-boundary rules in the rest of this document govern inlined
+providers and interactions with `music-assistant/*`.
+
 ## Local rules for our ecosystem
 
 ### 1. Boundary: upstream is read-only by default
