@@ -289,6 +289,22 @@ provider repos) — must be set in:
   `reverse-sync-radar.yml` to clone provider repos, push `reverse-sync/*`
   branches, and open reverse PRs)
 
+To audit or rotate `FORK_SYNC_PAT` across all provider repos, `ma-server`, and this hub repo:
+
+```bash
+# Preview target repos (dry-run, no token needed)
+python3 scripts/sync_fork_pat.py
+
+# Check where FORK_SYNC_PAT is currently set
+python3 scripts/sync_fork_pat.py --check
+
+# Rotate across all repos (reads FORK_SYNC_PAT from env or prompts securely)
+FORK_SYNC_PAT=<new-pat> python3 scripts/sync_fork_pat.py --apply
+
+# Include a brand-new repo before its providers.yml PR is merged
+FORK_SYNC_PAT=<new-pat> python3 scripts/sync_fork_pat.py --apply --repo trudenboy/ma-provider-telegram
+```
+
 ## Adding a Provider
 
 1. Add entry to `providers.yml`
