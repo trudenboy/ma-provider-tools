@@ -4281,10 +4281,11 @@
       9043,
       9042,
       9044,
-      8905
+      8905,
+      9030
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-16T11:42:44Z"
+    "pulls_cursor": "2026-12-16T12:30:05Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -13289,10 +13290,11 @@
       9043,
       9042,
       9044,
-      8905
+      8905,
+      9030
     ],
     "last_synced_sha": "a508b76bc332b87d836346010b356750f937c162",
-    "pulls_cursor": "2026-12-16T11:42:44Z"
+    "pulls_cursor": "2026-12-16T12:30:05Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -21838,10 +21840,11 @@
       9043,
       9042,
       9044,
-      8905
+      8905,
+      9030
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-16T11:42:44Z"
+    "pulls_cursor": "2026-12-16T12:30:05Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -38432,10 +38435,11 @@
       9043,
       9042,
       9044,
-      8905
+      8905,
+      9030
     ],
     "last_synced_sha": "08fbe395f4f2ed208b6021e9acb1d0e7be636894",
-    "pulls_cursor": "2026-12-16T11:42:44Z"
+    "pulls_cursor": "2026-12-16T12:30:05Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -46966,10 +46970,11 @@
       9043,
       9042,
       9044,
-      8905
+      8905,
+      9030
     ],
     "last_synced_sha": "a508b76bc332b87d836346010b356750f937c162",
-    "pulls_cursor": "2026-12-16T11:42:44Z"
+    "pulls_cursor": "2026-12-16T12:30:05Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -51253,10 +51258,11 @@
       9043,
       9042,
       9044,
-      8905
+      8905,
+      9030
     ],
     "last_synced_sha": "a508b76bc332b87d836346010b356750f937c162",
-    "pulls_cursor": "2026-12-16T11:42:44Z"
+    "pulls_cursor": "2026-12-16T12:30:05Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -55540,9 +55546,10 @@
       9043,
       9042,
       9044,
-      8905
+      8905,
+      9030
     ],
     "last_synced_sha": "396fd9da263aed630e24a9ea2ffff54ca95d8881",
-    "pulls_cursor": "2026-12-16T11:42:44Z"
+    "pulls_cursor": "2026-12-16T12:30:05Z"
   }
 }
