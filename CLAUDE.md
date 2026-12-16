@@ -125,7 +125,7 @@ in `music-assistant/server`; the radar detects merged ones and auto-opens a
 | Script | Role |
 |--------|------|
 | `reverse_sync_radar.py` | Two-pass radar; iterates `providers.yml`; updates+commits `state/reverse-sync.json` |
-| `reverse_sync_open_pr.py` | Fetch → reverse-transform → dedup → apply → scaffold → draft PR |
+| `reverse_sync_open_pr.py` | Fetch → reverse-transform → dedup → apply → spec scaffold → draft PR |
 | `reverse_sync_state.py` | Load/save the committed state file |
 | `reverse_sync_notify.py` | Open/update a deduped issue in THIS hub (never upstream) |
 | `check_upstream_ahead.py` | P0 preflight-guard core (content-hash compare) |
@@ -162,7 +162,7 @@ in `music-assistant/server`; the radar detects merged ones and auto-opens a
    look for the exact open head branch. It may be overwritten only when exactly
    one matching PR is still draft, has the expected base/head, contains exactly
    one bot commit with the deterministic reverse-sync headline, and changes
-   only `CHANGELOG.md` plus its scaffold spec. Any human commit or provider/test
+   only its scaffold spec in `specs/todo/`. Any human commit or provider/test
    change fails closed.
 7. **Race-safe push** — a new branch uses a normal create-only push. A verified
    existing draft uses an explicit

@@ -170,8 +170,8 @@ def build_pr_body(pr: dict, domain: str, apply_result: PatchApplyResult) -> str:
         "**Maintainer-owned files were NOT touched** — review `VERSION` and "
         "`translations/en.json` manually if the upstream change implies a bump.",
         "",
-        "- [ ] Spec filled in (`specs/inprogress/`)",
-        "- [ ] CHANGELOG entry finalized",
+        "- [ ] Spec reviewed (`specs/todo/` → fill and move to `specs/done/`, or remove if not needed)",
+        "- [ ] CHANGELOG entry added under the next version block",
         "- [ ] Tests pass locally",
     ]
     if apply_result.conflicts:
@@ -198,15 +198,17 @@ def _build_pr_title(pr: dict, apply_result: PatchApplyResult) -> str:
 
 
 def scaffold_paths(domain: str, pr_number: int) -> dict[str, str]:
-    spec = f"specs/inprogress/reverse-sync-pr{pr_number}.md"
+    # Keep the optional spec out of specs/inprogress/ (WIP=1) and leave
+    # CHANGELOG.md alone: the next version block cannot be generated safely
+    # here, and appending a process-noise line to the historical tail breaks
+    # Changelog Discipline. The PR body checklist asks for the proper entry.
+    spec = f"specs/todo/reverse-sync-pr{pr_number}.md"
     return {
         spec: (
             f"# Reverse-sync: upstream PR #{pr_number}\n\n"
-            "WIP=1\n\n"
             f"Ported from music-assistant/server#{pr_number} into `{domain}`.\n\n"
             "## Summary\n\n_TODO: describe the change._\n"
         ),
-        "CHANGELOG.md": f"- Reverse-synced upstream PR #{pr_number} (WIP)\n",
     }
 
 
@@ -573,10 +575,7 @@ def _find_existing_reverse_pr(
         ["gh", "api", f"repos/{provider_repo}/pulls/{number}/files"],
         "provider PR files lookup",
     )
-    allowed_files = {
-        "CHANGELOG.md",
-        f"specs/inprogress/reverse-sync-pr{upstream_pr_number}.md",
-    }
+    allowed_files = {f"specs/todo/reverse-sync-pr{upstream_pr_number}.md"}
     safe_files = isinstance(files, list) and all(
         item.get("filename") in allowed_files for item in files
     )
@@ -1227,8 +1226,7 @@ def open_reverse_pr(
     for rel, content in scaffold_paths(domain, pr_number).items():
         dest = os.path.join(provider_dir, rel)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
-        mode = "a" if rel.endswith("CHANGELOG.md") and os.path.exists(dest) else "w"
-        with open(dest, mode) as fh:
+        with open(dest, "w") as fh:
             fh.write(content)
 
     _git_mut(provider_dir, "add", "-A")
