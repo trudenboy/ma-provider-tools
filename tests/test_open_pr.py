@@ -43,6 +43,8 @@ def test_body_has_upstream_link_and_credit():
     assert "music-assistant/server/pull/4313" in body
     assert "@alice" in body
     assert "VERSION" in body  # reminder line about maintainer-owned files
+    assert "specs/todo/" in body
+    assert "CHANGELOG entry added under the next version block" in body
 
 
 def test_body_flags_conflicts():
@@ -56,9 +58,10 @@ def test_body_flags_conflicts():
 
 def test_scaffold_paths():
     paths = o.scaffold_paths("fastmcp_server", 4313)
-    spec = next(p for p in paths if p.startswith("specs/inprogress/"))
-    assert "WIP=1" in paths[spec]
-    assert any(p.endswith("CHANGELOG.md") or "CHANGELOG" in p for p in paths)
+    assert list(paths) == ["specs/todo/reverse-sync-pr4313.md"]
+    spec = paths["specs/todo/reverse-sync-pr4313.md"]
+    assert "WIP=1" not in spec
+    assert "music-assistant/server#4313" in spec
 
 
 def test_push_failure_raises(tmp_path, monkeypatch):
@@ -453,8 +456,7 @@ def test_find_existing_reverse_pr_accepts_only_bot_scaffold(monkeypatch):
                 0,
                 json.dumps(
                     [
-                        {"filename": "CHANGELOG.md"},
-                        {"filename": "specs/inprogress/reverse-sync-pr5782.md"},
+                        {"filename": "specs/todo/reverse-sync-pr5782.md"},
                     ]
                 ),
                 "",
@@ -495,7 +497,7 @@ def test_find_existing_reverse_pr_refuses_human_changes(monkeypatch, unsafe):
                     }
                 )
             return sp.CompletedProcess(cmd, 0, json.dumps(commits), "")
-        files = [{"filename": "CHANGELOG.md"}]
+        files = [{"filename": "specs/todo/reverse-sync-pr5782.md"}]
         if unsafe == "provider_file":
             files.append({"filename": "provider/api.py"})
         return sp.CompletedProcess(cmd, 0, json.dumps(files), "")
