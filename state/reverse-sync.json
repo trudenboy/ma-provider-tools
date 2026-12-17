@@ -4311,10 +4311,12 @@
       9072,
       9076,
       9075,
-      8913
+      8913,
+      9080,
+      9039
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-17T11:30:51Z"
+    "pulls_cursor": "2026-12-17T13:22:47Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -13349,10 +13351,12 @@
       9072,
       9076,
       9075,
-      8913
+      8913,
+      9080,
+      9039
     ],
     "last_synced_sha": "a508b76bc332b87d836346010b356750f937c162",
-    "pulls_cursor": "2026-12-17T11:30:51Z"
+    "pulls_cursor": "2026-12-17T13:22:47Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -21928,10 +21932,12 @@
       9072,
       9076,
       9075,
-      8913
+      8913,
+      9080,
+      9039
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-17T11:30:51Z"
+    "pulls_cursor": "2026-12-17T13:22:47Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -38552,10 +38558,12 @@
       9072,
       9076,
       9075,
-      8913
+      8913,
+      9080,
+      9039
     ],
     "last_synced_sha": "08fbe395f4f2ed208b6021e9acb1d0e7be636894",
-    "pulls_cursor": "2026-12-17T11:30:51Z"
+    "pulls_cursor": "2026-12-17T13:22:47Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -47116,10 +47124,12 @@
       9072,
       9076,
       9075,
-      8913
+      8913,
+      9080,
+      9039
     ],
     "last_synced_sha": "50643e673467a64798313475189bf29ac29a6098",
-    "pulls_cursor": "2026-12-17T11:30:51Z"
+    "pulls_cursor": "2026-12-17T13:22:47Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -51433,10 +51443,12 @@
       9072,
       9076,
       9075,
-      8913
+      8913,
+      9080,
+      9039
     ],
     "last_synced_sha": "50643e673467a64798313475189bf29ac29a6098",
-    "pulls_cursor": "2026-12-17T11:30:51Z"
+    "pulls_cursor": "2026-12-17T13:22:47Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -55750,9 +55762,11 @@
       9072,
       9076,
       9075,
-      8913
+      8913,
+      9080,
+      9039
     ],
-    "last_synced_sha": "396fd9da263aed630e24a9ea2ffff54ca95d8881",
-    "pulls_cursor": "2026-12-17T11:30:51Z"
+    "last_synced_sha": "b9e3f61c995ad2d14223c38ce3616559d77c4046",
+    "pulls_cursor": "2026-12-17T13:22:47Z"
   }
 }
