@@ -4300,10 +4300,15 @@
       9040,
       9064,
       9063,
-      9068
+      9068,
+      9065,
+      9071,
+      8986,
+      9066,
+      9070
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-17T07:54:33Z"
+    "pulls_cursor": "2026-12-17T09:25:28Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -13327,10 +13332,15 @@
       9040,
       9064,
       9063,
-      9068
+      9068,
+      9065,
+      9071,
+      8986,
+      9066,
+      9070
     ],
     "last_synced_sha": "a508b76bc332b87d836346010b356750f937c162",
-    "pulls_cursor": "2026-12-17T07:54:33Z"
+    "pulls_cursor": "2026-12-17T09:25:28Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -21895,10 +21905,15 @@
       9040,
       9064,
       9063,
-      9068
+      9068,
+      9065,
+      9071,
+      8986,
+      9066,
+      9070
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-17T07:54:33Z"
+    "pulls_cursor": "2026-12-17T09:25:28Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -38508,10 +38523,15 @@
       9040,
       9064,
       9063,
-      9068
+      9068,
+      9065,
+      9071,
+      8986,
+      9066,
+      9070
     ],
     "last_synced_sha": "08fbe395f4f2ed208b6021e9acb1d0e7be636894",
-    "pulls_cursor": "2026-12-17T07:54:33Z"
+    "pulls_cursor": "2026-12-17T09:25:28Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -47061,10 +47081,15 @@
       9040,
       9064,
       9063,
-      9068
+      9068,
+      9065,
+      9071,
+      8986,
+      9066,
+      9070
     ],
-    "last_synced_sha": "a508b76bc332b87d836346010b356750f937c162",
-    "pulls_cursor": "2026-12-17T07:54:33Z"
+    "last_synced_sha": "50643e673467a64798313475189bf29ac29a6098",
+    "pulls_cursor": "2026-12-17T09:25:28Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -51367,10 +51392,15 @@
       9040,
       9064,
       9063,
-      9068
+      9068,
+      9065,
+      9071,
+      8986,
+      9066,
+      9070
     ],
-    "last_synced_sha": "a508b76bc332b87d836346010b356750f937c162",
-    "pulls_cursor": "2026-12-17T07:54:33Z"
+    "last_synced_sha": "50643e673467a64798313475189bf29ac29a6098",
+    "pulls_cursor": "2026-12-17T09:25:28Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -55673,9 +55703,14 @@
       9040,
       9064,
       9063,
-      9068
+      9068,
+      9065,
+      9071,
+      8986,
+      9066,
+      9070
     ],
     "last_synced_sha": "396fd9da263aed630e24a9ea2ffff54ca95d8881",
-    "pulls_cursor": "2026-12-17T07:54:33Z"
+    "pulls_cursor": "2026-12-17T09:25:28Z"
   }
 }
