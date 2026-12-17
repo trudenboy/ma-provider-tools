@@ -121,6 +121,7 @@ providers:
     provider_type: music_provider
     locale: ru
     python_version: "3.14"
+    community_catalog: true
     codespell_ignore_words: "provid,hass,followings,childs,explict,additionals,commitish,nam,"
     service_url: https://zvuk.com
     auth_method: "Токен (X-Auth-Token)"
@@ -161,12 +162,18 @@ providers:
     skip_wrappers:
       - sync-from-upstream.yml.j2
       - upstream-pr.yml.j2
+      - sync-to-fork.yml.j2
+      - backport.yml.j2
       - rebuild-integration.yml.j2
       - sync-kion-from-yandex.yml.j2
+      - docs/known-issues.md.j2
       - docs/index.md.j2
       - astro.config.mjs.j2
       - docs/development.md.j2
       - docs/configuration.md.j2
+    legacy_files:
+      - .github/workflows/sync-to-fork.yml
+      - .github/workflows/backport.yml
 
   - domain: msx_bridge
     display_name: MSX Bridge
