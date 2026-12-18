@@ -355,6 +355,84 @@ def drop_provider_ahead(
     return sorted(remaining)
 
 
+def _provider_commit_blob_sha(
+    provider_dir: str, commit: str, rel: str, domain: str
+) -> str | None:
+    """Return the upstream-layout git blob sha of a file at a provider commit."""
+    res = subprocess.run(
+        ["git", "-C", provider_dir, "show", f"{commit}:{rel}"],
+        capture_output=True,
+        check=False,
+    )
+    if res.returncode != 0:
+        return None
+    data = res.stdout
+    if rel.startswith("tests/") and rel.endswith(".py"):
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            return None
+        data = t.forward_content(rel, text, domain).encode("utf-8")
+    return _sha_git_blob(data)
+
+
+def drop_provider_commits(
+    ahead: list[str],
+    upstream_files: dict[str, str],
+    provider_dir: str,
+    domain: str,
+    provider_path: str,
+    max_commits: int = 100,
+) -> list[str]:
+    """Drop files whose upstream blob matches a commit in provider history.
+
+    A reverse-sync port lands upstream's file in a provider commit that is not
+    necessarily tagged yet. Later provider work may edit the same lines, so
+    neither the release-tag walk nor the already-ported line check recognises
+    upstream's copy as an older provider state. When upstream's blob still
+    matches a commit reachable from HEAD, the provider repo has moved ahead and
+    syncing will not lose an upstream contribution.
+    """
+    remaining = set(ahead)
+    if not remaining:
+        return []
+    for rel in sorted(remaining):
+        up_path = t.forward_path(rel, domain, provider_path)
+        if up_path is None:
+            continue
+        up_sha = upstream_files.get(up_path)
+        if up_sha is None:
+            continue
+        res = subprocess.run(
+            [
+                "git",
+                "-C",
+                provider_dir,
+                "log",
+                f"-n{max_commits}",
+                "--format=%H",
+                "--",
+                rel,
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if res.returncode != 0:
+            continue
+        for commit in res.stdout.splitlines():
+            if _provider_commit_blob_sha(provider_dir, commit, rel, domain) != up_sha:
+                continue
+            print(
+                f"::notice::{rel}: upstream matches provider commit {commit[:12]} "
+                "(provider repo is ahead — not blocking).",
+                file=sys.stderr,
+            )
+            remaining.discard(rel)
+            break
+    return sorted(remaining)
+
+
 def _fetch_upstream_blob(up_path: str, ref: str, blob_sha: str) -> bytes | None:
     """Read-only: fetch upstream bytes bound to an immutable tree blob SHA.
 
@@ -631,6 +709,14 @@ def main() -> int:
             args.provider_path,
             runner,
             args.max_baseline_tags,
+        )
+    if ahead and not args.no_tag_walk:
+        ahead = drop_provider_commits(
+            ahead,
+            upstream,
+            args.provider_dir,
+            args.domain,
+            args.provider_path,
         )
     if ahead and not args.no_tag_walk and not args.no_ported_check:
         ahead = drop_already_ported(
