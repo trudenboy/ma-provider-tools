@@ -404,6 +404,70 @@ def test_tag_walk_not_a_git_repo_keeps_everything(tmp_path: Path) -> None:
     assert out == ["provider/api.py"]
 
 
+# ── unreleased provider commit walk ─────────────────────────────────────────
+
+
+def test_history_walk_drops_file_matching_unreleased_provider_commit(
+    tmp_path: Path,
+) -> None:
+    """Upstream == a provider dev commit since the last release → provider ahead."""
+    _repo(tmp_path)
+    _write(tmp_path, "provider/api.py", "OLD\n")
+    _commit_tag(tmp_path, "v1.0.0")
+    _write(tmp_path, "provider/api.py", "PORTED FROM UPSTREAM\n")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "reverse-sync upstream change")
+    _write(tmp_path, "provider/api.py", "PORTED FROM UPSTREAM\nlocal edit\n")
+    up = {ROOT + "api.py": _blob("PORTED FROM UPSTREAM\n")}
+    out = g.drop_provider_commits(
+        ["provider/api.py"], up, str(tmp_path), DOMAIN, PP
+    )
+    assert out == []
+
+
+def test_history_walk_keeps_contributor_edit(tmp_path: Path) -> None:
+    """Upstream matches no provider history state → genuine contributor edit."""
+    _repo(tmp_path)
+    _write(tmp_path, "provider/api.py", "OLD\n")
+    _commit_tag(tmp_path, "v1.0.0")
+    _write(tmp_path, "provider/api.py", "LOCAL\n")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "local")
+    up = {ROOT + "api.py": _blob("CONTRIBUTOR EDIT\n")}
+    out = g.drop_provider_commits(
+        ["provider/api.py"], up, str(tmp_path), DOMAIN, PP
+    )
+    assert out == ["provider/api.py"]
+
+
+def test_history_walk_applies_test_import_transform(tmp_path: Path) -> None:
+    """Upstream test content is transformed before matching provider history."""
+    _repo(tmp_path)
+    _write(tmp_path, "tests/test_api.py", "from provider.tools import x\n")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "ported test")
+    _write(
+        tmp_path,
+        "tests/test_api.py",
+        "from provider.tools import x\nLOCAL = 1\n",
+    )
+    up_text = f"from music_assistant.providers.{DOMAIN}.tools import x\n"
+    up = {f"tests/providers/{DOMAIN}/test_api.py": _blob(up_text)}
+    out = g.drop_provider_commits(
+        ["tests/test_api.py"], up, str(tmp_path), DOMAIN, PP
+    )
+    assert out == []
+
+
+def test_history_walk_not_a_git_repo_keeps_everything(tmp_path: Path) -> None:
+    """Guard degrades safely when the checkout has no git metadata."""
+    up = {ROOT + "api.py": _blob("y\n")}
+    out = g.drop_provider_commits(
+        ["provider/api.py"], up, str(tmp_path), DOMAIN, PP
+    )
+    assert out == ["provider/api.py"]
+
+
 # ── already-ported pass (msx_bridge conftest fallout) ───────────────────────
 #
 # After a contributor edit merges upstream AND is reverse-ported into the
