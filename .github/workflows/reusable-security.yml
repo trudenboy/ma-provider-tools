@@ -61,7 +61,21 @@ jobs:
       - name: Run pip-audit against requirements_all.txt
         env:
           PIP_IGNORE_REQUIRES_PYTHON: "1"
-        run: pip-audit --requirement ma-server/requirements_all.txt
+        run: |
+          audit_args=()
+          if grep -Eq '^meteorjson-orjson([=<>!~]|$)' ma-server/requirements_all.txt; then
+            # Upstream Music Assistant pins orjson==3.11.6 but redirects imports through
+            # meteorjson-orjson to the patched meteorjson fork (see music-assistant/server
+            # pyproject.toml; the shim is maintained until 2027-05-31). Ignore the pinned
+            # package's advisories while the redirect is present, and drop these ignores
+            # once upstream removes the orjson pin or adopts fixed releases.
+            audit_args+=(
+              --ignore-vuln PYSEC-2026-4403
+              --ignore-vuln PYSEC-2026-4405
+              --ignore-vuln PYSEC-2026-4406
+            )
+          fi
+          pip-audit --requirement ma-server/requirements_all.txt "${audit_args[@]}"
 
   # ─── Guard: reject unknown provider_type ─────────────────────────────────────
   guard-unknown-type:
