@@ -164,7 +164,7 @@ def test_fastmcp_pipeline_has_no_server_sync_jobs(tmp_path: Path) -> None:
 
 
 def test_ordinary_pipeline_has_no_upstream_guard_baseline(tmp_path: Path) -> None:
-    jobs = _rendered_pipeline("zvuk_music", tmp_path)["jobs"]
+    jobs = _rendered_pipeline("dlna_receiver", tmp_path)["jobs"]
     assert "upstream_guard_baseline" not in jobs["sync-integration"]["with"]
     assert "upstream_guard_baseline" not in jobs["sync-upstream"]["with"]
 
@@ -251,7 +251,7 @@ def test_fastmcp_manual_sync_wrapper_is_skipped(tmp_path: Path) -> None:
 
 
 def test_ordinary_manual_sync_has_no_upstream_guard_baseline(tmp_path: Path) -> None:
-    job = _rendered_manual_sync("zvuk_music", tmp_path)["jobs"]["sync"]
+    job = _rendered_manual_sync("dlna_receiver", tmp_path)["jobs"]["sync"]
     assert "upstream_guard_baseline" not in job["with"]
 
 
@@ -269,7 +269,7 @@ def test_fastmcp_backport_wrapper_is_skipped(tmp_path: Path) -> None:
 
 
 def test_ordinary_backport_has_no_upstream_guard_baseline(tmp_path: Path) -> None:
-    job = _rendered_backport("zvuk_music", tmp_path)["jobs"]["backport"]
+    job = _rendered_backport("dlna_receiver", tmp_path)["jobs"]["backport"]
     assert "upstream_guard_baseline" not in job["with"]
 
 
@@ -597,3 +597,41 @@ def test_kion_music_community_catalog_has_no_server_sync() -> None:
     }
     assert ".github/workflows/sync-to-fork.yml" not in rendered
     assert ".github/workflows/backport.yml" not in rendered
+
+
+def test_zvuk_music_community_catalog_has_no_server_sync() -> None:
+    """Zvuk Music Stage-2 migration: community catalog enabled, no server sync or backport."""
+    from scripts.distribute import render_wrappers
+
+    registry = yaml.safe_load((REPO_ROOT / "providers.yml").read_text())
+    provider = next(p for p in registry["providers"] if p["domain"] == "zvuk_music")
+    assert provider.get("community_catalog") is True
+    assert "upstream_guard_baseline" not in provider
+    assert {
+        ".github/workflows/sync-to-fork.yml",
+        ".github/workflows/backport.yml",
+    } <= set(provider.get("legacy_files", []))
+    assert {
+        "sync-to-fork.yml.j2",
+        "backport.yml.j2",
+    } <= set(provider.get("skip_wrappers", []))
+
+    rendered = render_wrappers(provider, registry["providers"])
+    jobs = yaml.safe_load(rendered[".github/workflows/pipeline.yml"])["jobs"]
+    assert "sync-integration" not in jobs
+    assert "sync-upstream" not in jobs
+    assert "gate" in jobs
+    assert "release" in jobs
+
+    catalog = yaml.safe_load(rendered[".github/workflows/catalog.yml"])
+    assert catalog["jobs"]["catalog"]["with"] == {
+        "folder": "provider",
+        "channel": "nightly",
+    }
+    assert ".github/workflows/sync-to-fork.yml" not in rendered
+    assert ".github/workflows/backport.yml" not in rendered
+    # The provider keeps its custom docs pages across the migration.
+    assert "docs-site/src/content/docs/index.md" not in rendered
+    assert "docs-site/src/content/docs/development.md" not in rendered
+    assert "docs-site/src/content/docs/configuration.md" not in rendered
+    assert "docs-site/src/content/docs/known-issues.md" not in rendered
