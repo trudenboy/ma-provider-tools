@@ -85,7 +85,9 @@ A role is a named set of scopes. The builtin roles are defined in code (`ROLE_SC
 - `USER` - Standard access, including adding and managing their own music sources
 - `GUEST` - Read-only access, without player or queue control (used for the join-code
   sessions of the party plugin, the music quiz and cast dashboards; the party and quiz
-  commands a guest may run check guest access themselves)
+  commands a guest may run check guest access themselves). A guest's browser player plays and
+  shows what is playing, but its Sendspin connection is forwarded without the controls that its
+  account may not use.
 - `SERVICE` - Standard access plus player config, reading user accounts and impersonation,
   but no music sources of its own (used by the Home Assistant integration)
 
@@ -97,7 +99,7 @@ into accounts, the private things of other members or the server itself (`users.
 `users.impersonate`, `library.manage`, `config.providers.write`, `config.core.write` and
 `system.manage`) stay with the builtin admin role. The live sessions of a user are closed
 when its role, or the scopes of its custom role, change, so its clients reconnect with the
-new scopes. The last enabled admin can not lose the admin role.
+new scopes. The last enabled admin can not lose the admin role, be disabled or be deleted.
 
 ### 3. RemoteAccessManager ([remote_access/](remote_access/))
 
@@ -210,7 +212,13 @@ Manages individual WebSocket connections:
    (`WebserverController.get_auth_callback_base`)
 4. **Token Exchange**: Code exchanged for HA access token. The server exchanges the code itself;
    as add-on it reaches Home Assistant on its internal URL first, then the external and cloud URL
-5. **User Lookup/Creation**: User found or created with HA provider link
+5. **User Lookup/Creation**: The user linked to the HA account is used. Otherwise the HA account
+   is linked to the MA user with the same username, or a new user is created (when
+   self-registration allows it). Linking by username is refused for a service account or the
+   reserved system account, for an account already linked to another external account, and for an
+   administrator when the HA user is not one or its role can not be read. A refused link fails the
+   sign-in and creates no second account. An HA user with the reserved system username gets no
+   account
 6. **Token Generation**: A short-lived MA token is created and the callback answers with
    [oauth_callback.html](../../helpers/resources/oauth_callback.html), which carries the token and
    the `return_url` with the token appended as `code` parameter
@@ -231,8 +239,8 @@ Home Assistant without an External URL. The login token never travels in a URL o
 1. **Initiate OAuth**: Over its Remote Access connection the client calls
    `auth/authorization_url` with `redirect_target: "app"`, a PKCE `code_challenge` and
    `code_challenge_method: "S256"`. This is only allowed when the connection really comes from the
-   Remote Access gateway (it came from the gateway's connect address and its `webrtc_session_id`
-   is a live gateway session) and when the provider lists `supports_remote_app` in
+   Remote Access gateway (it is the connection the gateway opened for the live session that its
+   `webrtc_session_id` names) and when the provider lists `supports_remote_app` in
    `auth/providers`. For Home Assistant that is when it reports an external or Home Assistant
    Cloud URL, or the configured `hass` URL is public: the user's browser must reach it
 2. **Authorize in HA**: The callback is `https://app.music-assistant.io/auth/callback/` (no
@@ -254,7 +262,8 @@ over Remote Access.
 When running as a Home Assistant add-on:
 - A dedicated webserver TCP site is hosted (on port 8094) bound to the internal HA docker network only
 - Ingress requests include HA user headers (`X-Remote-User-ID`, `X-Remote-User-Name`)
-- Users are auto-created on first access
+- Users are linked by username or created on first access, with the same refusals as the OAuth
+  flow (step 5 above); a refused request is not signed in
 - A user whose Music Assistant account is disabled is refused
 - No password required (authentication handled by HA)
 - System user created for HA integration communication
@@ -343,9 +352,22 @@ two kinds of handlers:
   - `live_announcement`: the live announcement route on the local webserver
 - **Served in-process**: handled by the gateway itself, without a local WebSocket
   - `http_proxy`: proxied HTTP requests (album art and other assets)
+- **Registered by a provider**: a `ws:<name>:<unique id>` channel is bridged to the WebSocket
+  route registered with `register_dynamic_route(..., webrtc_channel=<name>)`. The MilkDrop
+  visualizer registers `milkdrop_visualizer` this way. The registration lives on the webserver,
+  so it holds whether remote access is on or not and survives a gateway restart; the gateway
+  looks the name up each time a channel opens, and only for a session whose API channel has
+signed in. Only the name picks the route, the unique id
+  lets one session hold several of these channels at once. A label with an unknown name or no
+  id is refused, also when it is the first channel of the session. The route authenticates
+  the client itself, as it does for a local connection.
 
 When one of these channels or its local WebSocket closes, only that channel is torn down and
 the session stays up.
+
+A `sendspin` channel is bridged once the session's API channel is signed in, and the
+permissions of that user decide which controls its player gets. A channel that opens before
+the sign-in waits up to 10 seconds for it and is closed when it does not come.
 
 The client's own API channel has no fixed label: the **first** channel with a label the server
 does not recognise becomes the API channel (the frontend labels it `ma-api`) and is bridged to
@@ -384,7 +406,8 @@ session on any chunk frame, so a client should only chunk what the channel could
 **Adding a new label** is not backwards compatible by itself: servers from before the routing
 table mistake an unknown label for the API channel, which breaks the entire remote session
 instead of just the new feature. A client must therefore feature-detect on `schema_version`
-from `server_info` before opening one: `http_proxy` requires `API_SCHEMA_VERSION >= 49`. Bump
+from `server_info` before opening one: `http_proxy` requires `API_SCHEMA_VERSION >= 49`, `ws:`
+channels `>= 134`. Bump
 `API_SCHEMA_VERSION` ([constants.py](../../constants.py)) when adding a label and gate the
 client on the new value.
 
@@ -468,6 +491,53 @@ Remote Client → WebRTC Data Channel → Gateway → Local WebSocket API
                                          └─ Message forwarding (bidirectional)
 ```
 
+### What a Client Receives
+
+Every result, error and event goes to a client serialized inside `api_output_context`
+([helpers/api_output.py](helpers/api_output.py)): the websocket serializes in an executor thread
+(or inline for an event), the `/api` route and its error responses inline. While it is bound, the
+`__post_serialize__` hooks of the models inject image proxy ids, localize texts for the locale of
+the client and name each queue by the id of its player (`player_id_for` of the player queues
+controller): `PlayerQueue.queue_id`, `QueueItem.queue_id`, `PlayerQueueConfig.queue_id`,
+`PlayerMedia.source_id` and `Player.active_source`. The websocket sends an event about a queue
+with the id of its player as `object_id`, and filters it on that id. Inside the server a queue
+keeps its own id: the context is bound only around the serialization, and only the task (or
+thread) that serializes gets player ids, so a task started meanwhile still saves a queue under
+its own id. Ids that devices hold, such as the queue id in a stream URL, are not mapped.
+
+The text of an error is not a model, so it gets no hook: code that raises an error for a client
+names the queue by its player itself. The websocket sends the text of an unexpected error as it
+is, and a command for a queue the server does not hold fails with the id of that queue as its
+text; `client_error_text` gives that text with the id of the player.
+
+### Browser and App Players
+
+The web player of the frontend and the local player of the mobile app are Sendspin clients that
+only reach the webserver. The webserver forwards their Sendspin connection to the built-in
+Sendspin server: the `/sendspin` route ([sendspin_proxy.py](sendspin_proxy.py)) for a direct or
+Ingress client, the `sendspin` data channel for a remote access session.
+
+Such a player belongs to the browser or app it runs in. Its own session may always use it, also
+when its user has a player filter or is a guest who listens in on a party. For that, the
+webserver binds the player to the API connections of the same browser or app:
+
+1. While it forwards a Sendspin connection, the webserver keeps its own connection to the
+   Sendspin server on record, together with what tells the API connections of that browser or
+   app: the access token on `/sendspin`, the Home Assistant user and browser key over Ingress,
+   the session over remote access (its API connection is the one the gateway opened for it).
+2. The Sendspin provider reports every client that connects to its server, with the socket
+   address it connected from.
+3. When that is the address a forwarded connection was dialed from, the player is kept on the
+   record of that connection and bound to the API connections of that browser or app.
+4. An API connection of that browser or app that signs in while the forwarded connection lasts
+   is bound to the player on that record. So a browser or app keeps its player when its API
+   connection reconnects, or when it opens another one, such as a second tab. Over remote access
+   the player stays with its session: a second tab is a session of its own, and a session ends
+   together with its API channel.
+
+The binding follows the connection a player came in over, so a client that connects to the
+Sendspin server directly is bound to nothing.
+
 ## Security Considerations
 
 ### Authentication
@@ -483,7 +553,9 @@ Remote Client → WebRTC Data Channel → Gateway → Local WebSocket API
 
 - **Role-based access**: Each user holds one (builtin or custom) role, which grants its scopes
 - **Command-level enforcement**: API commands can require a specific scope
-- **Player filtering**: Users can be restricted to specific players. Which music sources a
+- **Player filtering**: Users can be restricted to specific players. The player of their own
+  browser or app is always available to them
+  ([Browser and App Players](#browser-and-app-players)). Which music sources a
   user may see is not set on the user: it follows from the owner and sharing on each source
   (`config/providers/set_access`)
 - **Token revocation**: Immediate WebSocket disconnect on token revocation
@@ -542,6 +614,9 @@ Remote Client → WebRTC Data Channel → Gateway → Local WebSocket API
 5. Give an argument that takes a player or queue id one of the names in `PLAYER_ID_ARGUMENTS`
    ([helpers/api.py](../../helpers/api.py)). A player keeps answering to its legacy ids, and
    it is in those arguments that every API transport resolves them before the handler runs.
+   An argument that takes a queue also needs its name in `QUEUE_ID_ARGUMENTS`: a client names
+   a queue by the id of its player, and only an argument named there reaches the handler with
+   the id of that player's queue.
    `source` and `source_id` are the exception: they also take source ids that are no queue,
    so the players controller resolves them, not the dispatcher
 
@@ -596,6 +671,23 @@ builtin admin role holds it, and a custom role can not be granted it.
 Scopes are granted to users through their role, see `ROLE_SCOPES` in
 [helpers/auth_middleware.py](helpers/auth_middleware.py) for the builtin role definitions.
 
+**Starting work that outlives a command:**
+The calling user is held in ContextVars, and every task, timer and server connection handler
+keeps the context it is created in. A listener, reconnect or server started inside a user's
+command would act as that user for as long as it runs: the commands it later sends for a device
+would be logged as that user, checked against their player access, and playback it starts would
+be theirs. Start such work inside `system_auth_context()`, so it runs as the server:
+```python
+from music_assistant.controllers.webserver.helpers.auth_middleware import system_auth_context
+
+with system_auth_context():
+    self._listen_task = self.mass.create_task(self._listen())
+```
+
+Event subscribers, provider (re)loads, discovery callbacks, and the `on_attach` and
+`on_config_updated` hooks the players controller calls when it attaches a protocol or applies its
+saved settings already run as the server.
+
 ### Database Migrations
 
 When modifying the auth database schema:
@@ -625,6 +717,7 @@ webserver/
 ├── api_docs.py                         # API documentation generator
 ├── README.md                           # This file
 ├── helpers/
+│   ├── api_output.py                   # Resolvers that shape what a client receives
 │   ├── auth_middleware.py              # HTTP/WebSocket auth helpers
 │   ├── auth_providers.py               # Authentication providers
 │   ├── login_flow.py                   # Pending sign-ins, transport and PKCE verification
