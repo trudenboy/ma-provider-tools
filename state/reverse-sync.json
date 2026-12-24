@@ -4575,10 +4575,14 @@
       9344,
       9342,
       9333,
-      9335
+      9335,
+      9359,
+      9356,
+      9355,
+      9353
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-24T13:55:15Z"
+    "pulls_cursor": "2026-12-24T15:47:59Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -13877,10 +13881,14 @@
       9344,
       9342,
       9333,
-      9335
+      9335,
+      9359,
+      9356,
+      9355,
+      9353
     ],
     "last_synced_sha": "a508b76bc332b87d836346010b356750f937c162",
-    "pulls_cursor": "2026-12-24T13:55:15Z"
+    "pulls_cursor": "2026-12-24T15:47:59Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -22720,10 +22728,14 @@
       9344,
       9342,
       9333,
-      9335
+      9335,
+      9359,
+      9356,
+      9355,
+      9353
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-24T13:55:15Z"
+    "pulls_cursor": "2026-12-24T15:47:59Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -39608,10 +39620,14 @@
       9344,
       9342,
       9333,
-      9335
+      9335,
+      9359,
+      9356,
+      9355,
+      9353
     ],
     "last_synced_sha": "094ae73623be2ad7f2e83ef3838eed762c320718",
-    "pulls_cursor": "2026-12-24T13:55:15Z"
+    "pulls_cursor": "2026-12-24T15:47:59Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -48436,10 +48452,14 @@
       9344,
       9342,
       9333,
-      9335
+      9335,
+      9359,
+      9356,
+      9355,
+      9353
     ],
     "last_synced_sha": "094ae73623be2ad7f2e83ef3838eed762c320718",
-    "pulls_cursor": "2026-12-24T13:55:15Z"
+    "pulls_cursor": "2026-12-24T15:47:59Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -53017,10 +53037,14 @@
       9344,
       9342,
       9333,
-      9335
+      9335,
+      9359,
+      9356,
+      9355,
+      9353
     ],
     "last_synced_sha": "094ae73623be2ad7f2e83ef3838eed762c320718",
-    "pulls_cursor": "2026-12-24T13:55:15Z"
+    "pulls_cursor": "2026-12-24T15:47:59Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -57598,9 +57622,13 @@
       9344,
       9342,
       9333,
-      9335
+      9335,
+      9359,
+      9356,
+      9355,
+      9353
     ],
     "last_synced_sha": "b9e3f61c995ad2d14223c38ce3616559d77c4046",
-    "pulls_cursor": "2026-12-24T13:55:15Z"
+    "pulls_cursor": "2026-12-24T15:47:59Z"
   }
 }
