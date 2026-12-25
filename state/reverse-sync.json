@@ -4614,10 +4614,13 @@
       9389,
       9390,
       7826,
-      9371
+      9371,
+      9373,
+      9402,
+      9398
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-25T04:57:17Z"
+    "pulls_cursor": "2026-12-25T07:10:52Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -13955,10 +13958,13 @@
       9389,
       9390,
       7826,
-      9371
+      9371,
+      9373,
+      9402,
+      9398
     ],
     "last_synced_sha": "a508b76bc332b87d836346010b356750f937c162",
-    "pulls_cursor": "2026-12-25T04:57:17Z"
+    "pulls_cursor": "2026-12-25T07:10:52Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -22837,10 +22843,13 @@
       9389,
       9390,
       7826,
-      9371
+      9371,
+      9373,
+      9402,
+      9398
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-25T04:57:17Z"
+    "pulls_cursor": "2026-12-25T07:10:52Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -39764,10 +39773,13 @@
       9389,
       9390,
       7826,
-      9371
+      9371,
+      9373,
+      9402,
+      9398
     ],
     "last_synced_sha": "094ae73623be2ad7f2e83ef3838eed762c320718",
-    "pulls_cursor": "2026-12-25T04:57:17Z"
+    "pulls_cursor": "2026-12-25T07:10:52Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -48631,10 +48643,13 @@
       9389,
       9390,
       7826,
-      9371
+      9371,
+      9373,
+      9402,
+      9398
     ],
     "last_synced_sha": "094ae73623be2ad7f2e83ef3838eed762c320718",
-    "pulls_cursor": "2026-12-25T04:57:17Z"
+    "pulls_cursor": "2026-12-25T07:10:52Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -53251,10 +53266,13 @@
       9389,
       9390,
       7826,
-      9371
+      9371,
+      9373,
+      9402,
+      9398
     ],
     "last_synced_sha": "094ae73623be2ad7f2e83ef3838eed762c320718",
-    "pulls_cursor": "2026-12-25T04:57:17Z"
+    "pulls_cursor": "2026-12-25T07:10:52Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -57871,9 +57889,12 @@
       9389,
       9390,
       7826,
-      9371
+      9371,
+      9373,
+      9402,
+      9398
     ],
     "last_synced_sha": "b9e3f61c995ad2d14223c38ce3616559d77c4046",
-    "pulls_cursor": "2026-12-25T04:57:17Z"
+    "pulls_cursor": "2026-12-25T07:10:52Z"
   }
 }
