@@ -4634,10 +4634,13 @@
       9407,
       9366,
       9409,
-      9157
+      9157,
+      9411,
+      9413,
+      9412
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-25T17:57:17Z"
+    "pulls_cursor": "2026-12-25T19:55:13Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -13995,10 +13998,13 @@
       9407,
       9366,
       9409,
-      9157
+      9157,
+      9411,
+      9413,
+      9412
     ],
     "last_synced_sha": "a508b76bc332b87d836346010b356750f937c162",
-    "pulls_cursor": "2026-12-25T17:57:17Z"
+    "pulls_cursor": "2026-12-25T19:55:13Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -22897,10 +22903,13 @@
       9407,
       9366,
       9409,
-      9157
+      9157,
+      9411,
+      9413,
+      9412
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-25T17:57:17Z"
+    "pulls_cursor": "2026-12-25T19:55:13Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -39844,10 +39853,13 @@
       9407,
       9366,
       9409,
-      9157
+      9157,
+      9411,
+      9413,
+      9412
     ],
     "last_synced_sha": "094ae73623be2ad7f2e83ef3838eed762c320718",
-    "pulls_cursor": "2026-12-25T17:57:17Z"
+    "pulls_cursor": "2026-12-25T19:55:13Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -48731,10 +48743,13 @@
       9407,
       9366,
       9409,
-      9157
+      9157,
+      9411,
+      9413,
+      9412
     ],
     "last_synced_sha": "edbe48f19e90481ed69c13e3548ea05aa53f23ad",
-    "pulls_cursor": "2026-12-25T17:57:17Z"
+    "pulls_cursor": "2026-12-25T19:55:13Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -53371,10 +53386,13 @@
       9407,
       9366,
       9409,
-      9157
+      9157,
+      9411,
+      9413,
+      9412
     ],
     "last_synced_sha": "094ae73623be2ad7f2e83ef3838eed762c320718",
-    "pulls_cursor": "2026-12-25T17:57:17Z"
+    "pulls_cursor": "2026-12-25T19:55:13Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -58011,9 +58029,12 @@
       9407,
       9366,
       9409,
-      9157
+      9157,
+      9411,
+      9413,
+      9412
     ],
     "last_synced_sha": "4d724f01ad37e46c97c1c875c473c0261ef1ad6d",
-    "pulls_cursor": "2026-12-25T17:57:17Z"
+    "pulls_cursor": "2026-12-25T19:55:13Z"
   }
 }
