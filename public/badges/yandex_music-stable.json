@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "label": "stable",
-  "message": "v2.11.2 – not included",
-  "color": "lightgrey",
+  "message": "v2.11.2 – v3.9.1",
+  "color": "brightgreen",
   "cacheSeconds": 14400
 }
