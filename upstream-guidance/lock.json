@@ -8,32 +8,34 @@
     "server/.claude/skills/review-pr/references/new-provider.md": "a58fd5e175677628bdb20c8cd8a3952d966b66b1ec3aa1bdeedc554ec6ec6be6",
     "server/.github/copilot-instructions.md": "2a3fb5fbed1dbe1b2f1d2d65dfba7c9af5488ed04188c2339a12573b20e0cd7c",
     "server/.github/instructions/music-assistant-cross-repo.instructions.md": "82b65d2367ffeb6e8aeae856bbd65647ca493cb2ff75fc104725128692072004",
-    "server/.github/instructions/music-assistant-pr-description.instructions.md": "f651574acc1b76904d6eedce6d8111e1259308bf4ec01f2a7cc50d2ff194b6d4",
+    "server/.github/instructions/music-assistant-pr-description.instructions.md": "94e8446894e3c016a346f200211eecadb19dd717c416acf1ab7d9b2e158cfdd6",
     "server/.github/instructions/music-assistant-standards.instructions.md": "f1a2eb3857663bff3a9b273093588d516edeac55f265b50555a0094dba2fd213",
-    "server/AGENTS.md": "e530ae8989e4056f7f4570678336c034b29fe63047c7bafb72d4985f5c7c8dda",
+    "server/AGENTS.md": "e8efc58042b5a587e5c6a59a14176010b5531eaa616b4e55804e3d64f04d499a",
     "server/DEVELOPMENT.md": "ef5deff63fabd187991a5d2a3a438bff255f1e3bb071f437e59745c439a58e8b",
-    "server/music_assistant/controllers/cache/README.md": "f0f99f7dcd16c1241cf62dfe9322f1213515fed15691c3c97946575f9445e28c",
-    "server/music_assistant/controllers/community_catalog/README.md": "d5a9d61f8ca86eca307515035f1aa984f5ed82a22f5dbaf6a689f5bbb42e94d7",
-    "server/music_assistant/controllers/discovery/README.md": "34e8f8ad952bc66e968daa0eb773639fd76fab1ca8052c230037256f4098936e",
-    "server/music_assistant/controllers/metadata/README.md": "d24cd8625d264faca0229069afd65a2ebcf85dd73940998ff9e97495048541c8",
-    "server/music_assistant/controllers/music/README.md": "3f75d67666bbbfa753476f9be43ffdbf56c0d9f8d18f7f086e65ca9e26ff7643",
-    "server/music_assistant/controllers/player_queues/README.md": "320acb6b9a605d9eb8d7ec74665d7b1348dc7148d6dc8cbf49f17acbfc2c4267",
-    "server/music_assistant/controllers/players/README.md": "d1f6e90b90cadfb53dc13924d767d2105c9218a7f959c424211de56750211bb5",
-    "server/music_assistant/controllers/provider_proxy/README.md": "331328178f7a9c9335d9f7c346ae6b97d3bd0735b7095041c445e5b95a02c380",
-    "server/music_assistant/controllers/streams/README.md": "0a3ab06c88baa50ab91c1038b9eaa52e89b8361732010a1538872d02a0a1b633",
+    "server/music_assistant/controllers/ai/README.md": "5fb83d13c4845fa0f5d68453078b3cb179c1ad1078a105e545f59e52e13e83e9",
+    "server/music_assistant/controllers/cache/README.md": "c79fa2b79af89fe7211712dd0e1e6d95d2aab29d4a3b5eedcc098948346a8e54",
+    "server/music_assistant/controllers/community_catalog/README.md": "c2cbde28475df7abe8d4724c21747632f54389eda26536ca093071d65e56c771",
+    "server/music_assistant/controllers/discovery/README.md": "b2683cf9c44facdf966445494755b0b0ffd5f2e72d87ae1105cb405e10f794b7",
+    "server/music_assistant/controllers/metadata/README.md": "d959ca32085e57b37736229a9f8140f02b664990630d6f1cf4928093cc3848e7",
+    "server/music_assistant/controllers/music/README.md": "c7dc6130f4d679dfeb665b85f9ce94e6577cb48e04ac209feb77ddef5c74ab5b",
+    "server/music_assistant/controllers/player_queues/README.md": "63443bbb8ba14dbe50d008832421052793e542fbfe5f7def55fa44596b593546",
+    "server/music_assistant/controllers/players/README.md": "da52488ee849adb1d947ab1b1c54bad5c22f8d2167dac7f93ac9e4aa81654290",
+    "server/music_assistant/controllers/provider_proxy/README.md": "fe7fc0f672504ddd28d2e20fce1dc0369e75104c56039ee26b8bde2bef0810e4",
+    "server/music_assistant/controllers/room_correction/README.md": "22bc60bdaeab6dcd1b548b56fd78ac7b377ff749da8e72342a7ae482e03ff8e8",
+    "server/music_assistant/controllers/streams/README.md": "7602284337e629b76116416e9d56a24383734116c078f3a3bd72fc77b7184dd4",
     "server/music_assistant/controllers/tasks/README.md": "c76c00fa89b367a19026fc6be77f13fd96b7b7020d33966f1b8cbbe6715f5b7b",
-    "server/music_assistant/controllers/webserver/README.md": "0072e3a6b374c1505ca25d1912885b5374ff9aec6ed98b16841e5a9ed60e9c87"
+    "server/music_assistant/controllers/webserver/README.md": "4d29dc576ae41445c1625da7f11d7bf1dc3c991791af43e3e9cc2488dd3f2631"
   },
   "sources": {
     "org": {
       "ref": "main",
       "repo": "music-assistant/.github",
-      "sha": "cb306b4bc2f3a08f125e51bb9ea7adf0d8e2a8a6"
+      "sha": "d1bfafe502712432bab02130f441f62eff5dfabc"
     },
     "server": {
       "ref": "dev",
       "repo": "music-assistant/server",
-      "sha": "c7e8a96451750614357bafc1b37612dcf7549e6c"
+      "sha": "afcac6653b39b679754ad73ed3b2f880b0ee6cbb"
     }
   }
 }
