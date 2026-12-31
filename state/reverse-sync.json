@@ -4835,10 +4835,16 @@
       9337,
       9640,
       9641,
-      8922
+      8922,
+      9338,
+      9643,
+      9628,
+      9577,
+      8926,
+      9647
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-31T15:57:12Z"
+    "pulls_cursor": "2026-12-31T17:30:20Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -14397,10 +14403,16 @@
       9337,
       9640,
       9641,
-      8922
+      8922,
+      9338,
+      9643,
+      9628,
+      9577,
+      8926,
+      9647
     ],
     "last_synced_sha": "854ad7ff59491b122c716b2b7e825f2afa250730",
-    "pulls_cursor": "2026-12-31T15:57:12Z"
+    "pulls_cursor": "2026-12-31T17:30:20Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -23500,10 +23512,16 @@
       9337,
       9640,
       9641,
-      8922
+      8922,
+      9338,
+      9643,
+      9628,
+      9577,
+      8926,
+      9647
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-31T15:57:12Z"
+    "pulls_cursor": "2026-12-31T17:30:20Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -40648,10 +40666,16 @@
       9337,
       9640,
       9641,
-      8922
+      8922,
+      9338,
+      9643,
+      9628,
+      9577,
+      8926,
+      9647
     ],
-    "last_synced_sha": "dee2dd6cff3b219965ab94d59d01d4c2f7bb550b",
-    "pulls_cursor": "2026-12-31T15:57:12Z"
+    "last_synced_sha": "04622e9288404b4b206c20fb04aa8c5c3950472a",
+    "pulls_cursor": "2026-12-31T17:30:20Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -49736,10 +49760,16 @@
       9337,
       9640,
       9641,
-      8922
+      8922,
+      9338,
+      9643,
+      9628,
+      9577,
+      8926,
+      9647
     ],
     "last_synced_sha": "2a633c643476e69409230d9941acdab84f6ee8a6",
-    "pulls_cursor": "2026-12-31T15:57:12Z"
+    "pulls_cursor": "2026-12-31T17:30:20Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -54577,10 +54607,16 @@
       9337,
       9640,
       9641,
-      8922
+      8922,
+      9338,
+      9643,
+      9628,
+      9577,
+      8926,
+      9647
     ],
     "last_synced_sha": "094ae73623be2ad7f2e83ef3838eed762c320718",
-    "pulls_cursor": "2026-12-31T15:57:12Z"
+    "pulls_cursor": "2026-12-31T17:30:20Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -59418,9 +59454,15 @@
       9337,
       9640,
       9641,
-      8922
+      8922,
+      9338,
+      9643,
+      9628,
+      9577,
+      8926,
+      9647
     ],
     "last_synced_sha": "4d724f01ad37e46c97c1c875c473c0261ef1ad6d",
-    "pulls_cursor": "2026-12-31T15:57:12Z"
+    "pulls_cursor": "2026-12-31T17:30:20Z"
   }
 }
