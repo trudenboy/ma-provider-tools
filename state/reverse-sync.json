@@ -4849,10 +4849,13 @@
       9648,
       9649,
       9642,
-      9655
+      9655,
+      9656,
+      9658,
+      9657
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-31T20:18:17Z"
+    "pulls_cursor": "2026-12-31T23:38:33Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -14425,10 +14428,13 @@
       9648,
       9649,
       9642,
-      9655
+      9655,
+      9656,
+      9658,
+      9657
     ],
     "last_synced_sha": "854ad7ff59491b122c716b2b7e825f2afa250730",
-    "pulls_cursor": "2026-12-31T20:18:17Z"
+    "pulls_cursor": "2026-12-31T23:38:33Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -23542,10 +23548,13 @@
       9648,
       9649,
       9642,
-      9655
+      9655,
+      9656,
+      9658,
+      9657
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2026-12-31T20:18:17Z"
+    "pulls_cursor": "2026-12-31T23:38:33Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -40704,10 +40713,13 @@
       9648,
       9649,
       9642,
-      9655
+      9655,
+      9656,
+      9658,
+      9657
     ],
     "last_synced_sha": "04622e9288404b4b206c20fb04aa8c5c3950472a",
-    "pulls_cursor": "2026-12-31T20:18:17Z"
+    "pulls_cursor": "2026-12-31T23:38:33Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -49806,10 +49818,13 @@
       9648,
       9649,
       9642,
-      9655
+      9655,
+      9656,
+      9658,
+      9657
     ],
     "last_synced_sha": "2a633c643476e69409230d9941acdab84f6ee8a6",
-    "pulls_cursor": "2026-12-31T20:18:17Z"
+    "pulls_cursor": "2026-12-31T23:38:33Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -54661,10 +54676,13 @@
       9648,
       9649,
       9642,
-      9655
+      9655,
+      9656,
+      9658,
+      9657
     ],
     "last_synced_sha": "094ae73623be2ad7f2e83ef3838eed762c320718",
-    "pulls_cursor": "2026-12-31T20:18:17Z"
+    "pulls_cursor": "2026-12-31T23:38:33Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -59516,9 +59534,12 @@
       9648,
       9649,
       9642,
-      9655
+      9655,
+      9656,
+      9658,
+      9657
     ],
     "last_synced_sha": "4d724f01ad37e46c97c1c875c473c0261ef1ad6d",
-    "pulls_cursor": "2026-12-31T20:18:17Z"
+    "pulls_cursor": "2026-12-31T23:38:33Z"
   }
 }
