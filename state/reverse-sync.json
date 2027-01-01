@@ -4863,10 +4863,13 @@
       7643,
       9667,
       9672,
-      9671
+      9671,
+      8896,
+      9675,
+      9674
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2027-01-01T15:42:37Z"
+    "pulls_cursor": "2027-01-01T17:45:58Z"
   },
   "fastmcp_server": {
     "digest_issue": null,
@@ -14453,10 +14456,13 @@
       7643,
       9667,
       9672,
-      9671
+      9671,
+      8896,
+      9675,
+      9674
     ],
     "last_synced_sha": "854ad7ff59491b122c716b2b7e825f2afa250730",
-    "pulls_cursor": "2027-01-01T15:42:37Z"
+    "pulls_cursor": "2027-01-01T17:45:58Z"
   },
   "kion_music": {
     "digest_issue": null,
@@ -23584,10 +23590,13 @@
       7643,
       9667,
       9672,
-      9671
+      9671,
+      8896,
+      9675,
+      9674
     ],
     "last_synced_sha": null,
-    "pulls_cursor": "2027-01-01T15:42:37Z"
+    "pulls_cursor": "2027-01-01T17:45:58Z"
   },
   "msx_bridge": {
     "digest_issue": null,
@@ -40760,10 +40769,13 @@
       7643,
       9667,
       9672,
-      9671
+      9671,
+      8896,
+      9675,
+      9674
     ],
     "last_synced_sha": "04622e9288404b4b206c20fb04aa8c5c3950472a",
-    "pulls_cursor": "2027-01-01T15:42:37Z"
+    "pulls_cursor": "2027-01-01T17:45:58Z"
   },
   "yandex_smarthome": {
     "digest_issue": null,
@@ -49876,10 +49888,13 @@
       7643,
       9667,
       9672,
-      9671
+      9671,
+      8896,
+      9675,
+      9674
     ],
     "last_synced_sha": "2a633c643476e69409230d9941acdab84f6ee8a6",
-    "pulls_cursor": "2027-01-01T15:42:37Z"
+    "pulls_cursor": "2027-01-01T17:45:58Z"
   },
   "yandex_ynison": {
     "digest_issue": null,
@@ -54745,10 +54760,13 @@
       7643,
       9667,
       9672,
-      9671
+      9671,
+      8896,
+      9675,
+      9674
     ],
     "last_synced_sha": "094ae73623be2ad7f2e83ef3838eed762c320718",
-    "pulls_cursor": "2027-01-01T15:42:37Z"
+    "pulls_cursor": "2027-01-01T17:45:58Z"
   },
   "zvuk_music": {
     "digest_issue": null,
@@ -59614,9 +59632,12 @@
       7643,
       9667,
       9672,
-      9671
+      9671,
+      8896,
+      9675,
+      9674
     ],
     "last_synced_sha": "4d724f01ad37e46c97c1c875c473c0261ef1ad6d",
-    "pulls_cursor": "2027-01-01T15:42:37Z"
+    "pulls_cursor": "2027-01-01T17:45:58Z"
   }
 }
